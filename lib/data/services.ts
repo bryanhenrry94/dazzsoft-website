@@ -38,7 +38,7 @@ export const services: Service[] = [
       "Plan de soporte y mantenimiento",
     ],
     techStack: ["Next.js", "Node.js", "APIs REST", "PostgreSQL / SQL Server"],
-    relatedCaseSlugs: ["vsynergy-erp-edehsa", "ci-systeem-cio"],
+    relatedCaseSlugs: ["vsynergy-erp-edehsa", "ci-systeem-cio", "desarrollo-software-generali-ecuador"],
   },
   {
     slug: "implementacion-de-ia",

@@ -4,7 +4,7 @@ export type CaseStudy = {
   client: string;
   sector: string;
   summary: string;
-  image: string;
+  image?: string;
   externalLink?: string;
   challenge: string;
   solution: string;
@@ -91,7 +91,6 @@ export const casos: CaseStudy[] = [
     sector: "Seguros",
     summary:
       "Automatización de procesos repetitivos del área de aplicaciones mediante robots de software, liberando tiempo del equipo técnico.",
-    image: "/images/customers/cliente1.png",
     challenge:
       "El equipo de aplicaciones dedicaba horas a tareas manuales y repetitivas entre distintos sistemas internos, lo que limitaba su capacidad para atender otras prioridades.",
     solution:
@@ -110,13 +109,37 @@ export const casos: CaseStudy[] = [
     serviceSlugs: ["automatizacion-rpa", "agentes-ia-para-empresas"],
   },
   {
+    slug: "desarrollo-software-generali-ecuador",
+    title:
+      "Desarrollo de software a medida para el área de aplicaciones de Generali",
+    client: "Generali Ecuador",
+    sector: "Seguros",
+    summary:
+      "Soporte continuo en desarrollo de software a medida para el área de aplicaciones de Generali Ecuador, como parte de su proceso de transformación digital.",
+    challenge:
+      "El área de aplicaciones de Generali Ecuador necesitaba un equipo externo de desarrollo que pudiera integrarse a sus proyectos de transformación digital con agilidad y comunicación constante.",
+    solution:
+      "Nos integramos como equipo de apoyo al área de aplicaciones, desarrollando software a medida bajo metodología ágil (Scrum), con entregas frecuentes y comunicación constante con los equipos internos de Generali.",
+    results: [
+      "Apoyo continuo al área de aplicaciones en sus proyectos de desarrollo",
+      "Comunicación constante y enfoque ágil en cada entrega",
+      "Acompañamiento sostenido en el proceso de transformación digital de la compañía",
+    ],
+    testimonial: {
+      quote:
+        "Estamos encantados con el apoyo brindado al área de aplicaciones. La comunicación constante y el enfoque ágil del equipo marcaron la diferencia en el éxito de nuestros proyectos.",
+      author: "Mercy Zambrano",
+      role: "Jefe de Aplicaciones, Generali Ecuador",
+    },
+    serviceSlugs: ["desarrollo-de-software-a-medida"],
+  },
+  {
     slug: "devops-ecuare",
     title: "Modernización de infraestructura en Ecuare",
     client: "Ecuare",
     sector: "Control de accesos",
     summary:
       "Migración de servidores y despliegues con Docker para modernizar la infraestructura tecnológica de la empresa.",
-    image: "/images/customers/cliente8.png",
     challenge:
       "Ecuare operaba sobre infraestructura difícil de escalar y con despliegues manuales, lo que generaba riesgo y lentitud frente a cambios en sus sistemas.",
     solution:
@@ -136,4 +159,5 @@ export const casos: CaseStudy[] = [
   },
 ];
 
-export const getCaseBySlug = (slug: string) => casos.find((c) => c.slug === slug);
+export const getCaseBySlug = (slug: string) =>
+  casos.find((c) => c.slug === slug);

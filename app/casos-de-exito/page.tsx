@@ -38,13 +38,17 @@ export default function CasosDeExitoPage() {
                 className="card card-hover group block h-full overflow-hidden"
               >
                 <div className="relative aspect-[16/10] overflow-hidden border-b border-primary/15">
-                  <Image
-                    src={c.image}
-                    alt={`Proyecto ${c.title}`}
-                    fill
-                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
+                  {c.image ? (
+                    <Image
+                      src={c.image}
+                      alt={`Proyecto ${c.title}`}
+                      fill
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 bg-ink-800" />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/20 to-transparent" />
                   <span className="absolute left-4 top-4 rounded-full border border-primary-soft/40 bg-ink-900/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-primary-soft backdrop-blur">
                     {c.client}

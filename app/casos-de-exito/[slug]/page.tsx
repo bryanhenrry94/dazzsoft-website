@@ -61,15 +61,17 @@ export default async function CasoPage({
 
       <section className="relative px-6 pb-24 lg:pb-32">
         <div className="mx-auto max-w-4xl">
-          <Reveal className="relative overflow-hidden rounded-2xl border border-primary/15 bg-ink-800 shadow-2xl">
-            <Image
-              src={caso.image}
-              alt={`Captura del proyecto ${caso.title}`}
-              width={1200}
-              height={750}
-              className="h-auto w-full object-cover"
-            />
-          </Reveal>
+          {caso.image && (
+            <Reveal className="relative overflow-hidden rounded-2xl border border-primary/15 bg-ink-800 shadow-2xl">
+              <Image
+                src={caso.image}
+                alt={`Captura del proyecto ${caso.title}`}
+                width={1200}
+                height={750}
+                className="h-auto w-full object-cover"
+              />
+            </Reveal>
+          )}
 
           <div className="mt-14 grid gap-10 md:grid-cols-2">
             <Reveal delay={0.05}>
