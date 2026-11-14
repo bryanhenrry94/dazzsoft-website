@@ -1,142 +1,128 @@
 "use client";
-import { Card } from "@/components/ui/card";
-import {
-  Code,
-  Zap,
-  Globe,
-  Shield,
-  Bot,
-  Palette,
-  Receipt,
-  ExternalLink,
-} from "lucide-react";
+
+import { ArrowUpRight, Bot, Cloud, Code2, Globe, Palette, Zap } from "lucide-react";
+import { Reveal, SectionHeading, scrollToId } from "@/components/ui/primitives";
+import { cn } from "@/lib/utils";
+
+const services = [
+  {
+    icon: Code2,
+    title: "Desarrollo de software a medida",
+    description:
+      "Sistemas construidos alrededor de tus procesos: ERPs, plataformas de cobranza, portales y herramientas internas que se adaptan a tu negocio, no al revés.",
+    tags: ["Next.js", "Node", "APIs", "Bases de datos"],
+    featured: true,
+  },
+  {
+    icon: Bot,
+    title: "Automatización RPA",
+    description:
+      "Robots que ejecutan tareas repetitivas 24/7 para que tu equipo se enfoque en lo importante.",
+  },
+  {
+    icon: Globe,
+    title: "Desarrollo web",
+    description:
+      "Sitios y aplicaciones web modernas, rápidas, responsivas y optimizadas para SEO.",
+  },
+  {
+    icon: Palette,
+    title: "Diseño UI/UX",
+    description:
+      "Interfaces intuitivas y experiencias que conectan con tus usuarios desde el primer clic.",
+  },
+  {
+    icon: Cloud,
+    title: "DevOps & Cloud",
+    description:
+      "Migración de servidores, contenedores Docker, despliegues automatizados y buenas prácticas de seguridad, con infraestructura en AWS.",
+    tags: ["AWS", "Docker", "CI/CD"],
+  },
+  {
+    icon: Zap,
+    title: "Consultoría tecnológica",
+    description:
+      "Asesoría en transformación digital y arquitectura de software para decidir con claridad.",
+    wide: true,
+  },
+];
 
 export function ServicesSection() {
-  const services = [
-    {
-      icon: Receipt,
-      title: "Econtia · Facturación y Contabilidad",
-      description:
-        "Sistema de facturación electrónica y contabilidad en la nube, desarrollado por DAZZSOFT para simplificar la gestión financiera de tu empresa.",
-      badge: "Producto Propio",
-      link: "https://www.econtia.com",
-      cta: "Conocer Econtia",
-    },
-    {
-      icon: Code,
-      title: "Desarrollo de Software a Medida",
-      description:
-        "Soluciones personalizadas que se adaptan perfectamente a tu negocio.",
-    },
-    {
-      icon: Zap,
-      title: "Consultoría Tecnológica",
-      description:
-        "Asesoría en transformación digital y arquitectura de software.",
-    },
-    {
-      icon: Globe,
-      title: "Desarrollo Web",
-      description:
-        "Aplicaciones web modernas y responsivas con las últimas tecnologías.",
-    },
-    {
-      icon: Shield,
-      title: "Ciberseguridad",
-      description:
-        "Protege tus datos y sistemas con nuestras soluciones de seguridad.",
-    },
-    {
-      icon: Bot,
-      title: "Aplicaciones RPA",
-      description:
-        "Automatiza procesos repetitivos y optimiza la eficiencia operacional de tu empresa.",
-    },
-    {
-      icon: Palette,
-      title: "Diseño UI/UX",
-      description:
-        "Interfaces intuitivas y experiencias de usuario excepcionales que conectan con tu audiencia.",
-    },
-  ];
-
   return (
-    <section id="services" className="py-16 lg:py-24 px-4 lg:px-8 bg-white">
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
-            Nuestros Servicios
-          </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Ofrecemos una amplia gama de servicios de desarrollo de software
-            diseñados para impulsar tu negocio hacia el éxito digital.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
-          {services.map((service, index) => (
-            <Card
-              key={index}
-              className="relative p-6 bg-white border border-gray-200 hover:border-econtia hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 flex flex-col h-full"
+    <section id="services" className="relative px-6 py-24 lg:py-32">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          eyebrow="Servicios"
+          title={
+            <>
+              Todo lo que tu empresa necesita, <span className="grad">en un solo equipo</span>
+            </>
+          }
+          description="Desde la idea hasta producción: diseñamos, desarrollamos, desplegamos y acompañamos tu crecimiento."
+        />
+
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {services.map((s, i) => (
+            <Reveal
+              key={s.title}
+              delay={(i % 3) * 0.08}
+              className={cn(s.featured && "md:col-span-2 lg:row-span-2", s.wide && "md:col-span-2 lg:col-span-1")}
             >
-              {service.badge && (
-                <span className="absolute top-4 right-4 px-2 py-1 rounded-full bg-econtia-light border border-econtia/30 text-econtia text-[10px] font-semibold uppercase tracking-wider">
-                  {service.badge}
-                </span>
-              )}
-              <div className="text-center flex flex-col flex-grow">
-                <div className="flex justify-center mb-4">
-                  <service.icon className="w-12 h-12 text-econtia" />
-                </div>
-                <h3 className="text-lg font-semibold mb-3 text-gray-900">
-                  {service.title}
-                </h3>
-                <p className="text-gray-600 text-sm mb-6 flex-grow">
-                  {service.description}
-                </p>
-                {service.link ? (
-                  <a
-                    href={service.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-transparent border border-econtia text-econtia hover:bg-econtia hover:text-white rounded-lg font-medium transition-colors mt-auto"
-                  >
-                    {service.cta}
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                ) : (
-                  <button
-                    className="w-full px-4 py-2 bg-transparent border border-econtia text-econtia hover:bg-econtia hover:text-white rounded-lg font-medium transition-colors mt-auto"
-                    onClick={() => {
-                      document.getElementById("contact")?.scrollIntoView({
-                        behavior: "smooth",
-                      });
-                    }}
-                  >
-                    Solicitar cotización
-                  </button>
+              <button
+                type="button"
+                onClick={() => scrollToId("contact")}
+                className={cn(
+                  "card card-hover group flex h-full w-full flex-col overflow-hidden p-7 text-left",
+                  s.featured && "bg-gradient-to-br from-primary/15 via-ink-700/60 to-primary-soft/10 lg:p-10"
                 )}
-              </div>
-            </Card>
+              >
+                {s.featured && (
+                  <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-primary-soft/20 blur-3xl" />
+                )}
+                <div className="relative flex items-start justify-between">
+                  <div
+                    className={cn(
+                      "grid place-items-center rounded-xl border border-primary/30 bg-ink-800 transition-colors group-hover:border-primary-soft/60",
+                      s.featured ? "h-16 w-16" : "h-12 w-12"
+                    )}
+                  >
+                    <s.icon className={cn("text-primary-soft", s.featured ? "h-8 w-8" : "h-6 w-6")} />
+                  </div>
+                  <ArrowUpRight className="h-5 w-5 text-mist-dim transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-soft" />
+                </div>
+
+                <h3
+                  className={cn(
+                    "relative mt-6 font-display font-bold",
+                    s.featured ? "text-3xl lg:text-4xl" : "text-xl"
+                  )}
+                >
+                  {s.title}
+                </h3>
+                <p
+                  className={cn(
+                    "relative mt-3 leading-relaxed text-mist",
+                    s.featured ? "max-w-lg text-base lg:text-lg" : "text-sm"
+                  )}
+                >
+                  {s.description}
+                </p>
+
+                {s.tags && (
+                  <div className="relative mt-auto flex flex-wrap gap-2 pt-8">
+                    {s.tags.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-full border border-primary/25 bg-ink-900/60 px-3 py-1 font-mono text-xs text-mist-light"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </button>
+            </Reveal>
           ))}
-        </div>
-        <div className="text-center mt-12">
-          <h3 className="text-lg font-semibold mb-2 text-gray-900">
-            ¿Tienes un proyecto en mente?
-          </h3>
-          <p className="text-gray-600 text-sm mb-4">
-            Cotiza tu proyecto de software a medida y transforma tu idea en
-            realidad
-          </p>
-          <button
-            className="px-8 py-3 bg-econtia hover:bg-econtia-dark text-white rounded-full font-medium transition-colors"
-            onClick={() => {
-              document.getElementById("contact")?.scrollIntoView({
-                behavior: "smooth",
-              });
-            }}
-          >
-            Cotizar Proyecto
-          </button>
         </div>
       </div>
     </section>

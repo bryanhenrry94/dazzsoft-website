@@ -2,32 +2,134 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Paleta de marca Econtia (#0197B2), tomada de los tokens `.dark` de
+ * econtia-landing/app/globals.css. Los valores son canales HSL sin envolver
+ * para poder usarlos con opacidad: hsl(var(--primary) / .5).
+ */
 :root {
-  color-scheme: light;
-  --color-bg: #ffffff;
-  --color-text: #111827;
-  --color-accent: #0197b2;
+  color-scheme: dark;
+
+  /* Marca */
+  --primary: 190 99% 45%; /* primary (dark) */
+  --primary-strong: 190 99% 35%; /* primary (light) = #0197B2 */
+  --primary-soft: 190 70% 60%; /* chart-3 (dark) */
+  --primary-foreground: 0 0% 100%;
+
+  /* Superficies */
+  --ink-950: 210 22% 6%;
+  --ink-900: 210 22% 8%; /* background */
+  --ink-800: 210 22% 10%; /* card / popover */
+  --ink-700: 210 20% 14%; /* secondary / muted / accent */
+  --ink-600: 210 18% 18%; /* border / input */
+
+  /* Texto */
+  --foreground: 210 20% 96%;
+  --mist: 215 15% 65%; /* muted-foreground (dark) */
+  --mist-dim: 215 12% 45%; /* muted-foreground (light) */
+
+  --destructive: 0 72% 55%;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 html,
 body {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: "Inter", sans-serif;
+  background-color: hsl(var(--ink-900));
+  color: hsl(var(--foreground));
+  overflow-x: clip;
 }
 
-.section-container {
-  @apply max-w-6xl mx-auto px-6 py-24;
+::selection {
+  background: hsl(var(--primary) / 0.3);
+  color: hsl(var(--foreground));
 }
 
-a {
-  color: var(--color-accent);
-  transition: color 0.3s ease;
-}
-a:hover {
-  color: #017a91; /* econtia-dark */
+@layer components {
+  .section-container {
+    @apply mx-auto max-w-6xl px-6 py-24 lg:py-32;
+  }
+
+  /* Texto con degradado de marca */
+  .grad {
+    @apply bg-brand-grad bg-clip-text text-transparent;
+  }
+
+  /* Etiqueta superior de sección */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 border border-primary/45 bg-primary/[0.07] px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-primary;
+  }
+  .eyebrow-primary-soft {
+    @apply border-primary-soft/45 bg-primary-soft/[0.07] text-primary-soft;
+  }
+
+  /* Botón principal con degradado */
+  .btn-grad {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-grad px-7 py-3.5 text-[15px] font-extrabold text-ink-950 shadow-[0_0_40px_hsl(var(--primary)/0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-[0_0_60px_hsl(var(--primary-soft)/0.5)] active:scale-95 disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  /* Botón secundario */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-primary/30 bg-ink-700/60 px-7 py-3.5 text-[15px] font-semibold text-white backdrop-blur transition-all duration-200 hover:border-primary-soft/60 hover:bg-ink-700;
+  }
+
+  /* Tarjeta base */
+  .card {
+    @apply relative rounded-2xl border border-primary/15 bg-ink-700/50 backdrop-blur-sm transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:border-primary-soft/40 hover:shadow-[0_20px_60px_-20px_hsl(var(--primary-soft)/0.35)];
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-primary/25 bg-ink-700 px-4 py-2 text-sm font-semibold text-white;
+  }
+
+  /* Cuadrícula de fondo enmascarada */
+  .bg-grid {
+    background-image: linear-gradient(
+        hsl(var(--primary)/0.07) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, hsl(var(--primary)/0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .mask-radial {
+    -webkit-mask-image: radial-gradient(
+      ellipse 70% 60% at 50% 40%,
+      black,
+      transparent
+    );
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 10%,
+      black 90%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 10%,
+      black 90%,
+      transparent
+    );
+  }
 }
 
-button {
-  @apply bg-econtia text-white px-4 py-2 rounded-xl font-medium hover:bg-econtia-dark transition;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

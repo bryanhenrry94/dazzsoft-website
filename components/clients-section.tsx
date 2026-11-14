@@ -1,57 +1,66 @@
 "use client";
 import Image from "next/image";
 
-export function ClientsSection() {
-  const clients = [
-    { name: "Generali", logo: "/images/customers/cliente1.png" },
-    { name: "Edehsa", logo: "/images/customers/cliente2.png" },
-    { name: "Fundisel", logo: "/images/customers/cliente3.png" },
-    { name: "Medistep", logo: "/images/customers/cliente4.png" },
-    { name: "Comunica Digital", logo: "/images/customers/cliente5.png" },
-    { name: "CIO", logo: "/images/customers/cliente6.png" },
-    { name: "Centrallinning", logo: "/images/customers/cliente7.png" },
-    { name: "Ecuare", logo: "/images/customers/cliente8.png" },
-  ];
+const clients = [
+  { name: "Generali", logo: "/images/customers/cliente1.png" },
+  { name: "Edehsa", logo: "/images/customers/cliente2.png" },
+  { name: "Fundisel", logo: "/images/customers/cliente3.png" },
+  { name: "Medistep", logo: "/images/customers/cliente4.png" },
+  { name: "Comunica Digital", logo: "/images/customers/cliente5.png" },
+  { name: "CIO", logo: "/images/customers/cliente6.png" },
+  { name: "Centrallinning", logo: "/images/customers/cliente7.png" },
+  { name: "Ecuare", logo: "/images/customers/cliente8.png" },
+];
 
+const industries = [
+  "Seguros",
+  "ERP & Finanzas",
+  "Cobranzas",
+  "Fundaciones",
+  "Salud",
+  "Control de accesos",
+  "Marketing digital",
+  "Facturación electrónica",
+];
+
+export function ClientsSection() {
   return (
-    <section className="py-4 lg:py-12 px-4 lg:px-8 border-y border-gray-200 bg-gray-50">
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-6">
-          <p className="text-xs text-gray-500 mb-1 uppercase tracking-wider font-medium">
-            Empresas que confían en nosotros
-          </p>
+    <section className="relative border-y border-primary/15 bg-ink-950/60 py-10">
+      <p className="mb-7 text-center font-mono text-[11px] uppercase tracking-[0.25em] text-mist-dim">
+        Empresas que confían en nosotros
+      </p>
+
+      <div className="mask-fade-x overflow-hidden">
+        <div className="flex w-max animate-marquee">
+          {[...clients, ...clients].map((client, index) => (
+            <div
+              key={index}
+              className="group mx-3 flex h-16 w-40 shrink-0 items-center justify-center rounded-xl border border-primary/10 bg-ink-700/40 px-5 transition-colors hover:border-primary-soft/40"
+            >
+              <Image
+                src={client.logo}
+                alt={`${client.name} logo`}
+                width={120}
+                height={50}
+                className="h-11 w-auto max-w-full object-contain opacity-70 brightness-0 invert transition-all duration-300 group-hover:opacity-100 group-hover:brightness-100 group-hover:invert-0"
+                loading="eager"
+              />
+            </div>
+          ))}
         </div>
-        <div className="overflow-hidden">
-          <div className="flex animate-scroll">
-            {[...clients, ...clients].map((client, index) => (
-              <div
-                key={index}
-                className="group flex items-center justify-center p-3 rounded border border-gray-200 bg-white hover:border-econtia/50 hover:shadow-sm transition-all duration-300 ease-in-out hover:scale-105 flex-shrink-0 w-36 mx-2"
-              >
-                <Image
-                  src={client.logo}
-                  alt={`${client.name} logo`}
-                  width={100}
-                  height={50}
-                  className="h-8 md:h-10 w-auto max-w-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 group-hover:brightness-110"
-                  priority={index < 3}
-                />
-              </div>
-            ))}
-          </div>
-          <style jsx>{`
-            @keyframes scroll {
-              0% {
-                transform: translateX(0);
-              }
-              100% {
-                transform: translateX(-50%);
-              }
-            }
-            .animate-scroll {
-              animation: scroll 20s linear infinite;
-            }
-          `}</style>
+      </div>
+
+      <div className="mask-fade-x mt-6 overflow-hidden">
+        <div className="flex w-max animate-marquee-rev">
+          {[...industries, ...industries, ...industries, ...industries].map((item, i) => (
+            <span
+              key={i}
+              className="flex items-center gap-6 px-3 font-mono text-xs uppercase tracking-[0.2em] text-mist"
+            >
+              {item}
+              <span className="text-primary">✦</span>
+            </span>
+          ))}
         </div>
       </div>
     </section>

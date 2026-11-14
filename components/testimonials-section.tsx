@@ -1,102 +1,106 @@
 "use client";
 
-import { Card } from "@/components/ui/card";
-import { Star, Quote } from "lucide-react";
-import { motion } from "framer-motion";
+import { Quote } from "lucide-react";
+import { SectionHeading } from "@/components/ui/primitives";
+
+const testimonials = [
+  {
+    name: "Mercy Zambrano",
+    role: "Jefe de Aplicaciones, Generali Ecuador",
+    content:
+      "Estamos encantados con el apoyo brindado al área de aplicaciones. La comunicación constante y el enfoque ágil del equipo marcaron la diferencia en el éxito de nuestros proyectos.",
+  },
+  {
+    name: "Johnny Anchundia",
+    role: "CEO, Fundisel",
+    content:
+      "El equipo demostró un nivel excepcional de profesionalismo y expertise técnico. Entregaron nuestro sistema a tiempo y superaron todas nuestras expectativas.",
+  },
+  {
+    name: "Sebastián Holzapfel",
+    role: "Gerente Financiero, EDEHSA S.A.",
+    content:
+      "Encontramos un aliado estratégico perfecto para nuestro ERP. Su metodología ágil, soporte constante y desarrollos a medida nos han permitido optimizar procesos y avanzar con total confianza.",
+  },
+  {
+    name: "Luis Tufiño",
+    role: "Ingeniero de Datos y Automatización, Generali Ecuador",
+    content:
+      "La colaboración ha sido fundamental para optimizar nuestros procesos internos. Su enfoque especializado en RPA ha mejorado significativamente nuestra eficiencia operativa.",
+  },
+  {
+    name: "Peter Celleri",
+    role: "Jefe de TI, Ecuare",
+    content:
+      "Han sido un socio clave en nuestra transformación digital. Su experiencia en DevOps, migración de servidores y despliegues con Docker nos permitió modernizar completamente nuestra infraestructura tecnológica.",
+  },
+  {
+    name: "Wernery Sambo",
+    role: "CEO, Centraal Inning Onderneming",
+    content:
+      "El equipo de DAZZSOFT ha sido fundamental para el éxito de nuestra plataforma de cobranzas. Su enfoque ágil, comunicación efectiva y soporte continuo nos han permitido ofrecer un servicio excepcional a nuestros clientes.",
+  },
+];
+
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+function TestimonialCard({ t }: { t: (typeof testimonials)[number] }) {
+  return (
+    <figure className="card mx-3 flex w-[340px] shrink-0 flex-col p-6 md:w-[420px]">
+      <Quote className="mb-4 h-7 w-7 text-primary/50" />
+      <blockquote className="flex-1 text-sm leading-relaxed text-mist-light">
+        “{t.content}”
+      </blockquote>
+      <figcaption className="mt-6 flex items-center gap-3 border-t border-primary/10 pt-5">
+        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-grad text-sm font-bold text-ink-950">
+          {initials(t.name)}
+        </div>
+        <div className="min-w-0">
+          <div className="truncate text-sm font-semibold">{t.name}</div>
+          <div className="truncate text-xs text-mist">{t.role}</div>
+        </div>
+      </figcaption>
+    </figure>
+  );
+}
 
 export function TestimonialsSection() {
-  const testimonials = [
-    {
-      name: "Mercy Zambrano",
-      role: "Jefe de Aplicaciones, Generali Ecuador",
-      content:
-        "Estamos encantados con el apoyo brindado al área de aplicaciones. La comunicación constante y el enfoque ágil del equipo marcaron la diferencia en el éxito de nuestros proyectos.",
-      rating: 5,
-    },
-    {
-      name: "Johnny Anchundia",
-      role: "CEO, Fundisel",
-      content:
-        "El equipo demostró un nivel excepcional de profesionalismo y expertise técnico. Entregaron nuestro sistema a tiempo y superaron todas nuestras expectativas.",
-      rating: 5,
-    },
-    {
-      name: "Sebastián Holzapfel",
-      role: "Gerente Financiero, EDEHSA S.A.",
-      content:
-        "Encontramos un aliado estratégico perfecto para nuestro ERP. Su metodología ágil, soporte constante y desarrollos a medida nos han permitido optimizar procesos y avanzar con total confianza.",
-      rating: 5,
-    },
-    {
-      name: "Luis Tufiño",
-      role: "Ingeniero de Datos y Automatización, Generali Ecuador",
-      content:
-        "La colaboración ha sido fundamental para optimizar nuestros procesos internos. Su enfoque especializado en RPA ha mejorado significativamente nuestra eficiencia operativa.",
-      rating: 5,
-    },
-    {
-      name: "Peter Celleri",
-      role: "Jefe de TI, Ecuare",
-      content:
-        "Han sido un socio clave en nuestra transformación digital. Su experiencia en DevOps, migración de servidores y despliegues con Docker nos permitió modernizar completamente nuestra infraestructura tecnológica.",
-      rating: 5,
-    },
-    {
-      name: "Wernery Sambo",
-      role: "CEO, Centraal Inning Onderneming",
-      content:
-        "El equipo de Dazzsoft ha sido fundamental para el éxito de nuestra plataforma de cobranzas. Su enfoque ágil, comunicación efectiva y soporte continuo nos han permitido ofrecer un servicio excepcional a nuestros clientes.",
-      rating: 5,
-    },
-  ];
+  const rowA = testimonials.slice(0, 3);
+  const rowB = testimonials.slice(3);
 
   return (
-    <section className="py-16 px-4 lg:px-8 bg-white">
-      <div className="container mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12"
-        >
-          Lo que dicen nuestros clientes
-        </motion.h2>
+    <section className="relative overflow-hidden py-24 lg:py-32">
+      <div className="px-6">
+        <SectionHeading
+          eyebrow="Testimonios"
+          tone="primary-soft"
+          title={
+            <>
+              Lo que dicen <span className="grad">nuestros clientes</span>
+            </>
+          }
+        />
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {testimonials.map((testimonial, index) => (
-            <motion.div
-              key={testimonial.name}
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              className="bg-white border border-gray-200 rounded-lg p-6 shadow-sm hover:shadow-lg hover:border-econtia/40 transition-all duration-300 h-full"
-            >
-              <p className="text-gray-600 text-sm leading-relaxed mb-6 italic">
-                "{testimonial.content}"
-              </p>
-
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-gradient-to-br from-econtia to-econtia-dark rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="text-white font-medium text-sm">
-                    {testimonial.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")
-                      .toUpperCase()}
-                  </span>
-                </div>
-                <div className="min-w-0">
-                  <h4 className="font-medium text-gray-900 text-sm truncate">
-                    {testimonial.name}
-                  </h4>
-                  <p className="text-xs text-gray-500 truncate">
-                    {testimonial.role}
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+      <div className="mask-fade-x space-y-6 hover:[&_.track]:[animation-play-state:paused]">
+        {[
+          { items: rowA, cls: "animate-marquee" },
+          { items: rowB, cls: "animate-marquee-rev" },
+        ].map(({ items, cls }, r) => (
+          <div key={r} className="overflow-hidden">
+            <div className={`track flex w-max items-stretch ${cls}`}>
+              {[...items, ...items, ...items, ...items].map((t, i) => (
+                <TestimonialCard key={`${t.name}-${i}`} t={t} />
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

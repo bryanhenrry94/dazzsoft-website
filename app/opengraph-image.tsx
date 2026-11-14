@@ -15,9 +15,9 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0d1117",
+          backgroundColor: "hsl(210, 22%, 8%)",
           backgroundImage:
-            "radial-gradient(circle at 25% 25%, rgba(6,182,212,0.25), transparent 45%), radial-gradient(circle at 80% 75%, rgba(6,182,212,0.15), transparent 40%)",
+            "radial-gradient(circle at 25% 25%, hsla(190, 99%, 45%, 0.28), transparent 45%), radial-gradient(circle at 80% 75%, hsla(190, 70%, 60%, 0.18), transparent 40%)",
         }}
       >
         <div
@@ -32,7 +32,7 @@ export default async function Image() {
               width: 22,
               height: 22,
               borderRadius: 6,
-              backgroundColor: "#22d3ee",
+              backgroundColor: "hsl(190, 99%, 45%)",
             }}
           />
           <div
@@ -45,17 +45,17 @@ export default async function Image() {
             }}
           >
             <span>DAZZ</span>
-            <span style={{ color: "#22d3ee" }}>SOFT</span>
+            <span style={{ color: "hsl(190, 99%, 45%)" }}>SOFT</span>
           </div>
         </div>
         <div
           style={{
             marginTop: 24,
             fontSize: 32,
-            color: "#94a3b8",
+            color: "hsl(215, 15%, 65%)",
           }}
         >
-          Desarrollo de Software a Medida · Consultoría Tecnológica
+          Software a medida · Automatización RPA · Guayaquil, Ecuador
         </div>
       </div>
     ),

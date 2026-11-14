@@ -1,193 +1,157 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
-import { Sparkles, Star } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, Bot, Cloud, Code2, MapPin, Palette } from "lucide-react";
+import { site } from "@/lib/site";
+import { GlowBackdrop, scrollToId } from "@/components/ui/primitives";
+
+const words = ["automatiza", "ordena", "hace crecer", "digitaliza"];
+
+// Solo cifras verificables. Si defines site.foundedYear se muestran los años de experiencia.
+const years = site.foundedYear ? new Date().getFullYear() - Number(site.foundedYear) : 0;
+const stats = [
+  { value: "8+", label: "Empresas atendidas" },
+  { value: "7", label: "Especialistas técnicos" },
+  years > 0
+    ? { value: `${years}+`, label: "Años de experiencia" }
+    : { value: "1", label: "Producto propio: Econtia" },
+];
+
+const floating = [
+  { icon: Code2, label: "Software a medida", className: "left-[4%] top-[26%]", delay: 0 },
+  { icon: Bot, label: "Automatización RPA", className: "right-[5%] top-[22%]", delay: 1.2 },
+  { icon: Palette, label: "Diseño UI/UX", className: "left-[7%] bottom-[20%]", delay: 2.1 },
+  { icon: Cloud, label: "DevOps & Cloud", className: "right-[8%] bottom-[24%]", delay: 0.6 },
+];
 
 export function HeroSection() {
-  const stats = [
-    { value: "8+", label: "Empresas confían en nosotros" },
-    { value: "9", label: "Especialistas en el equipo" },
-    { value: "5.0", label: "Calificación promedio" },
-  ];
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setIndex((i) => (i + 1) % words.length), 2400);
+    return () => clearInterval(id);
+  }, []);
 
   return (
-    <section
+    <header
       id="home"
-      className="relative min-h-screen flex items-center justify-center px-6 bg-slate-950 overflow-hidden"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 pb-20 pt-36 text-center"
     >
-      {/* Background glow blobs */}
-      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-econtia/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-[30rem] h-[30rem] bg-sky-500/10 rounded-full blur-3xl" />
+      <GlowBackdrop />
 
-      <div className="container mx-auto relative z-10 py-24 lg:py-0">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="space-y-8"
+      {/* Chips flotantes (solo escritorio) */}
+      {floating.map(({ icon: Icon, label, className, delay }) => (
+        <motion.div
+          key={label}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.9 + delay * 0.2, duration: 0.6 }}
+          className={`absolute hidden xl:block ${className}`}
+        >
+          <div className="chip animate-floaty shadow-[0_10px_40px_-10px_hsl(var(--primary)/.45)]" style={{ animationDelay: `${delay}s` }}>
+            <Icon className="h-4 w-4 text-primary-soft" />
+            {label}
+          </div>
+        </motion.div>
+      ))}
+
+      <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-primary/25 bg-ink-700/70 px-4 py-2 backdrop-blur"
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-soft opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-primary-soft" />
+          </span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist-light">
+            Desarrollo de software
+          </span>
+          <span className="h-3 w-px bg-mist-dim" />
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.18em] text-mist-light">
+            <MapPin className="h-3 w-3 text-primary-soft" />
+            Guayaquil, Ecuador
+          </span>
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+          className="text-balance font-display text-[clamp(2.5rem,6.5vw,5.4rem)] font-bold leading-[0.98] tracking-tight"
+        >
+          Software a medida que
+          <br />
+          <motion.span
+            layout
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="relative flex h-[1.1em] justify-center overflow-hidden align-bottom sm:inline-flex"
           >
-            {/* Eyebrow badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-econtia opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-econtia" />
-              </span>
-              <span className="text-slate-300 text-xs font-medium tracking-wide">
-                Disponibles para nuevos proyectos
-              </span>
-            </div>
-
-            {/* Main heading */}
-            <h1 className="text-4xl md:text-6xl font-bold text-white leading-tight text-balance">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-econtia block">
-                Innovación Digital
-              </span>
-              que Impulsa tu Negocio
-            </h1>
-
-            {/* Subtitle */}
-            <p className="text-base text-slate-400 max-w-xl leading-relaxed">
-              Te ayudamos a transformar tus procesos con soluciones web a
-              medida que mejoran tu eficiencia y potencian tu crecimiento.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-2">
-              <Button
-                size="lg"
-                className="bg-econtia hover:bg-econtia-dark text-white px-8 py-4 text-lg font-semibold transition-all duration-300 hover:scale-105 shadow-lg shadow-econtia/25"
-                onClick={() => {
-                  document.getElementById("contact")?.scrollIntoView({
-                    behavior: "smooth",
-                  });
-                }}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={words[index]}
+                initial={{ y: "100%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                exit={{ y: "-100%", opacity: 0 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="grad pb-2"
               >
-                Comenzar Proyecto
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-slate-700 bg-transparent text-white hover:bg-slate-800 hover:text-white px-8 py-4 text-lg font-semibold transition-all duration-300"
-                onClick={() => {
-                  document.getElementById("services")?.scrollIntoView({
-                    behavior: "smooth",
-                  });
-                }}
-              >
-                Ver Servicios
-              </Button>
+                {words[index]}
+              </motion.span>
+            </AnimatePresence>
+          </motion.span>{" "}
+          tu empresa.
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+          className="mt-8 max-w-2xl text-pretty text-lg leading-relaxed text-mist md:text-xl"
+        >
+          Creamos sistemas web, ERPs y automatizaciones RPA para empresas que
+          quieren dejar atrás el Excel y los procesos manuales. Trabajamos con
+          clientes en Ecuador y el exterior.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.45 }}
+          className="mt-10 flex flex-col gap-4 sm:flex-row"
+        >
+          <button type="button" className="btn-grad group" onClick={() => scrollToId("contact")}>
+            Cotizar mi proyecto
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </button>
+          <button type="button" className="btn-ghost" onClick={() => scrollToId("services")}>
+            Ver servicios
+          </button>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.65 }}
+          className="mt-16 grid w-full max-w-2xl grid-cols-3 divide-x divide-primary/15 rounded-2xl border border-primary/15 bg-ink-700/40 py-5 backdrop-blur"
+        >
+          {stats.map((stat) => (
+            <div key={stat.label} className="px-3">
+              <div className="flex items-center justify-center gap-1 font-display text-3xl font-bold md:text-4xl">
+                <span className="grad">{stat.value}</span>
+              </div>
+              <div className="mt-1 text-xs text-mist md:text-sm">{stat.label}</div>
             </div>
+          ))}
+        </motion.div>
 
-            {/* Stats */}
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-6 border-t border-slate-800">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <div className="text-2xl md:text-3xl font-bold text-white">
-                    {stat.value}
-                  </div>
-                  <div className="text-xs text-slate-400">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Right Image */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="relative"
-          >
-            <div className="relative">
-              {/* Laptop mockup with custom web system */}
-              <div className="relative bg-slate-900 rounded-lg p-4 shadow-2xl shadow-econtia/10 border border-slate-800">
-                <div className="bg-slate-950 rounded-md p-6 min-h-[400px]">
-                  {/* Browser bar */}
-                  <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-800">
-                    <div className="flex gap-2">
-                      <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                      <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                      <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                    </div>
-                    <div className="flex-1 bg-slate-900 rounded px-3 py-1 text-xs text-slate-400 ml-4">
-                      https://tu-aplicacion-web.com
-                    </div>
-                  </div>
-
-                  {/* Dashboard content */}
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-white font-semibold">
-                        Dashboard Personalizado
-                      </h3>
-                      <div className="flex gap-2">
-                        <div className="w-8 h-8 bg-econtia rounded-full"></div>
-                        <div className="w-8 h-8 bg-sky-500 rounded-full"></div>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-3">
-                      <div className="bg-gradient-to-r from-econtia to-sky-500 rounded-lg p-3 text-white">
-                        <div className="text-2xl font-bold">234</div>
-                        <div className="text-xs opacity-80">Usuarios</div>
-                      </div>
-                      <div className="bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg p-3 text-white">
-                        <div className="text-2xl font-bold">1.2k</div>
-                        <div className="text-xs opacity-80">Ventas</div>
-                      </div>
-                      <div className="bg-gradient-to-r from-emerald-500 to-green-500 rounded-lg p-3 text-white">
-                        <div className="text-2xl font-bold">98%</div>
-                        <div className="text-xs opacity-80">Uptime</div>
-                      </div>
-                    </div>
-
-                    <div className="bg-slate-900 rounded-lg p-4">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-3 h-3 bg-econtia rounded-full"></div>
-                        <span className="text-slate-300 text-sm">
-                          Sistema en Funcionamiento
-                        </span>
-                      </div>
-                      <div className="space-y-2">
-                        <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
-                          <div className="h-full bg-econtia rounded-full w-3/4"></div>
-                        </div>
-                        <div className="flex justify-between text-xs text-slate-400">
-                          <span>Progreso del Proyecto</span>
-                          <span>75%</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating elements */}
-              <div className="absolute -top-4 -right-4 w-16 h-16 bg-econtia rounded-full flex items-center justify-center shadow-lg">
-                <span className="text-white font-bold">Web</span>
-              </div>
-              <div className="absolute -bottom-4 -left-4 w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center shadow-lg">
-                <span className="text-white text-xs font-bold">API</span>
-              </div>
-              <div className="absolute top-1/2 -right-6 hidden md:flex items-center gap-1 px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl shadow-lg">
-                <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-                <span className="text-white text-xs font-semibold">
-                  5.0 de calificación
-                </span>
-              </div>
-              <div className="absolute -top-6 left-8 hidden md:flex items-center gap-1 px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-xl shadow-lg">
-                <Sparkles className="w-3.5 h-3.5 text-econtia" />
-                <span className="text-white text-xs font-semibold">
-                  Metodología Ágil
-                </span>
-              </div>
-            </div>
-          </motion.div>
+        <div className="mt-14 animate-blink font-mono text-[11px] uppercase tracking-[0.25em] text-mist-dim">
+          Desliza para descubrir ▼
         </div>
       </div>
-    </section>
+    </header>
   );
 }

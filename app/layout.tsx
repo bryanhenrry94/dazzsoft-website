@@ -1,11 +1,22 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "sonner";
 import "./globals.css";
+import { TrackingScripts } from "@/components/tracking-scripts";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const display = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+});
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-mono",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.dazzsoft.com"),
@@ -28,7 +39,6 @@ export const metadata: Metadata = {
     "desarrollo de software Ecuador",
     "software Ecuador",
   ],
-  generator: "v0.app",
   openGraph: {
     title: "DAZZSOFT - Desarrollo de Software a Medida",
     description:
@@ -52,21 +62,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="bg-white text-gray-900">
-      <body className={`${inter.className} font-sans antialiased`}>
-        <main className="pb-16">{children}</main>
+    <html
+      lang="es"
+      className={`${inter.variable} ${display.variable} ${mono.variable} bg-ink-900 text-white`}
+    >
+      <body className="font-sans antialiased">
+        {children}
         <Toaster
-          theme="light"
+          theme="dark"
           position="bottom-right"
           richColors
           toastOptions={{
             classNames: {
-              toast: "bg-white border border-gray-200 text-gray-900 shadow-lg",
-              description: "text-gray-500",
+              toast: "bg-ink-700 border border-primary/25 text-white shadow-lg",
+              description: "text-mist",
             },
           }}
         />
         <Analytics />
+        <TrackingScripts />
       </body>
     </html>
   );

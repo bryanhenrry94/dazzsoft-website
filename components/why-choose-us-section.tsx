@@ -1,128 +1,134 @@
 "use client";
-import { Card } from "@/components/ui/card";
-import {
-  Search,
-  Zap,
-  Globe,
-  Shield,
-  Settings,
-  TrendingUp,
-  ArrowRight,
-} from "lucide-react";
+
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Search, Settings, Shield, TrendingUp, Zap } from "lucide-react";
+import { Reveal, SectionHeading } from "@/components/ui/primitives";
+import { cn } from "@/lib/utils";
+
+const reasons = [
+  {
+    icon: Search,
+    tab: "Estrategia",
+    title: "Enfoque estratégico",
+    description:
+      "Analizamos cada proyecto en detalle para ofrecer soluciones alineadas con tus objetivos de negocio.",
+    points: ["Análisis de procesos", "Definición de alcance claro", "Roadmap priorizado"],
+  },
+  {
+    icon: Zap,
+    tab: "Agilidad",
+    title: "Ejecución ágil",
+    description:
+      "Desarrollamos con metodologías ágiles para entregar resultados rápidos y de alta calidad.",
+    points: ["Sprints con Scrum", "Demos frecuentes", "Comunicación constante"],
+  },
+  {
+    icon: Shield,
+    tab: "Calidad",
+    title: "Calidad garantizada",
+    description:
+      "Cada entrega pasa por estrictas pruebas para asegurar fiabilidad y rendimiento.",
+    points: ["Pruebas en cada entrega", "Revisión de código", "Buenas prácticas de seguridad"],
+  },
+  {
+    icon: Settings,
+    tab: "Soporte",
+    title: "Soporte continuo",
+    description:
+      "Acompañamos tu crecimiento con mantenimiento, seguridad y actualizaciones constantes.",
+    points: ["Mantenimiento evolutivo", "Monitoreo", "Atención directa con el equipo"],
+  },
+  {
+    icon: TrendingUp,
+    tab: "Escala",
+    title: "Crecimiento escalable",
+    description:
+      "Diseñamos soluciones que evolucionan contigo, optimizando cada recurso.",
+    points: ["Arquitectura modular", "Infraestructura cloud", "Rendimiento optimizado"],
+  },
+];
 
 export function WhyChooseUsSection() {
-  const reasons = [
-    {
-      icon: Search,
-      title: "Enfoque Estratégico",
-      description:
-        "Analizamos cada proyecto en detalle para ofrecer soluciones alineadas con tus objetivos de negocio.",
-    },
-    {
-      icon: Zap,
-      title: "Ejecución Ágil",
-      description:
-        "Desarrollamos con metodologías ágiles para entregar resultados rápidos y de alta calidad.",
-    },
-    {
-      icon: Shield,
-      title: "Calidad Garantizada",
-      description:
-        "Cada entrega pasa por estrictas pruebas para asegurar fiabilidad y rendimiento.",
-    },
-    {
-      icon: Settings,
-      title: "Soporte Continuo",
-      description:
-        "Acompañamos tu crecimiento con mantenimiento, seguridad y actualizaciones constantes.",
-    },
-    {
-      icon: TrendingUp,
-      title: "Crecimiento Escalable",
-      description:
-        "Diseñamos soluciones que evolucionan contigo, optimizando cada recurso.",
-    },
-    {
-      icon: Globe,
-      title: "Presencia Digital Sólida",
-      description:
-        "Potenciamos tu marca en línea con estrategias SEO y marketing efectivas.",
-    },
-  ];
+  const [active, setActive] = useState(0);
+  const current = reasons[active];
 
   return (
-    <section
-      id="reasons"
-      className="relative py-12 lg:py-16 px-4 lg:px-8 overflow-hidden bg-gray-50"
-    >
-      <div className="container mx-auto max-w-7xl relative z-10">
-        {/* Header Section */}
-        <div className="text-center mb-10 lg:mb-12">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-gray-900 leading-tight">
-            ¿Por qué <span className="text-econtia">elegirnos</span>?
-          </h2>
-          <p className="text-gray-600 text-base max-w-2xl mx-auto leading-relaxed">
-            Descubre las razones por las que somos el socio ideal para llevar tu
-            proyecto al siguiente nivel.
-          </p>
-        </div>
+    <section id="reasons" className="relative px-6 py-24 lg:py-32">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          eyebrow="¿Por qué elegirnos?"
+          title={
+            <>
+              Un socio tecnológico, <span className="grad">no solo un proveedor</span>
+            </>
+          }
+          description="Las razones por las que nuestros clientes siguen trabajando con nosotros."
+        />
 
-        {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {reasons.map((reason, index) => (
-            <Card
-              key={index}
-              className="group relative p-6 bg-white border border-gray-200 hover:border-econtia/50 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-xl overflow-hidden"
-            >
-              <div className="relative z-10">
-                {/* Icon container */}
-                <div className="relative mb-4">
-                  <div className="w-14 h-14 bg-econtia-light rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <reason.icon className="w-7 h-7 text-econtia" />
-                  </div>
-                </div>
-
-                {/* Content */}
-                <h3 className="text-lg font-bold mb-3 text-gray-900 transition-colors duration-300">
-                  {reason.title}
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed mb-4 transition-colors duration-300">
-                  {reason.description}
-                </p>
-
-                {/* Arrow indicator */}
-                <div
-                  className="flex items-center text-econtia opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-0 group-hover:translate-x-2 cursor-pointer"
-                  onClick={() => {
-                    document.getElementById("contact")?.scrollIntoView({
-                      behavior: "smooth",
-                    });
-                  }}
-                >
-                  <span className="text-xs font-medium mr-2">Conocer más</span>
-                  <ArrowRight className="w-3 h-3" />
-                </div>
-              </div>
-            </Card>
-          ))}
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="text-center mt-10 lg:mt-12">
+        <Reveal>
           <div
-            className="inline-flex items-center gap-2 text-econtia group cursor-pointer"
-            onClick={() => {
-              document.getElementById("contact")?.scrollIntoView({
-                behavior: "smooth",
-              });
-            }}
+            role="tablist"
+            aria-label="Razones para elegirnos"
+            className="mx-auto mb-8 flex max-w-full gap-2 overflow-x-auto rounded-full border border-primary/15 bg-ink-700/40 p-1.5 md:w-fit"
           >
-            <span className="text-base font-medium">
-              ¿Listo para comenzar tu proyecto?
-            </span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+            {reasons.map((r, i) => (
+              <button
+                key={r.tab}
+                role="tab"
+                aria-selected={active === i}
+                onClick={() => setActive(i)}
+                className={cn(
+                  "relative shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors",
+                  active === i ? "text-ink-950" : "text-mist hover:text-white"
+                )}
+              >
+                {active === i && (
+                  <motion.span
+                    layoutId="why-pill"
+                    className="absolute inset-0 rounded-full bg-brand-grad"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="relative">{r.tab}</span>
+              </button>
+            ))}
           </div>
-        </div>
+
+          <div className="card overflow-hidden p-8 md:p-12">
+            <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-primary-soft/15 blur-3xl" />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.tab}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.35 }}
+                role="tabpanel"
+                className="relative grid items-center gap-10 md:grid-cols-[auto_1fr_1fr]"
+              >
+                <div className="grid h-24 w-24 place-items-center rounded-3xl bg-brand-grad shadow-[0_0_60px_hsl(var(--primary-soft)/.4)]">
+                  <current.icon className="h-11 w-11 text-ink-950" />
+                </div>
+                <div>
+                  <h3 className="font-display text-3xl font-bold">{current.title}</h3>
+                  <p className="mt-3 leading-relaxed text-mist">{current.description}</p>
+                </div>
+                <ul className="space-y-3">
+                  {current.points.map((p) => (
+                    <li
+                      key={p}
+                      className="flex items-center gap-3 rounded-xl border border-primary/15 bg-ink-900/50 px-4 py-3 text-sm"
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-primary-soft shadow-[0_0_8px_hsl(var(--primary-soft))]" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
