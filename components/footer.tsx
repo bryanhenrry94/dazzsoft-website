@@ -12,12 +12,12 @@ function TikTokIcon(props: SVGProps<SVGSVGElement>) {
 }
 
 const links = [
-  { href: "/#services", label: "Servicios" },
-  { href: "/#econtia", label: "Econtia" },
-  { href: "/#process", label: "Proceso" },
-  { href: "/#portfolio", label: "Portafolio" },
-  { href: "/#about", label: "Nosotros" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/servicios", label: "Servicios" },
+  { href: "/soluciones", label: "Soluciones" },
+  { href: "/casos-de-exito", label: "Casos de éxito" },
+  { href: "/blog", label: "Blog" },
+  { href: "/nosotros", label: "Nosotros" },
+  { href: "/contacto", label: "Contacto" },
 ];
 
 const socials = [
@@ -40,7 +40,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-6 pb-10 pt-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Link href="/#home" className="flex items-center gap-2.5">
+            <Link href="/" className="flex items-center gap-2.5">
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-grad font-display font-bold text-ink-950">
                 D
               </span>

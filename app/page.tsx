@@ -5,13 +5,10 @@ import { ProblemSection } from "@/components/problem-section";
 import { SolutionNetworkSection } from "@/components/solution-network-section";
 import { ServicesSection } from "@/components/services-section";
 import { EcontiaSection } from "@/components/econtia-section";
-import { ProcessSection } from "@/components/process-section";
 import { WhyChooseUsSection } from "@/components/why-choose-us-section";
-import { PortfolioSection } from "@/components/portfolio-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
-import { AboutSection } from "@/components/about-section";
 import { FaqSection } from "@/components/faq-section";
-import { ContactSection } from "@/components/contact-section";
+import { ContactCtaSection } from "@/components/contact-cta-section";
 import { Footer } from "@/components/footer";
 import FloatingButton from "@/components/floatting-button";
 
@@ -25,13 +22,10 @@ export default function Home() {
       <SolutionNetworkSection />
       <ServicesSection />
       <EcontiaSection />
-      <ProcessSection />
       <WhyChooseUsSection />
-      <PortfolioSection />
       <TestimonialsSection />
-      <AboutSection />
       <FaqSection />
-      <ContactSection />
+      <ContactCtaSection />
       <Footer />
       <FloatingButton />
     </main>

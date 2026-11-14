@@ -16,17 +16,17 @@
   --primary-soft: 190 70% 60%; /* chart-3 (dark) */
   --primary-foreground: 0 0% 100%;
 
-  /* Superficies */
-  --ink-950: 210 22% 6%;
-  --ink-900: 210 22% 8%; /* background */
-  --ink-800: 210 22% 10%; /* card / popover */
-  --ink-700: 210 20% 14%; /* secondary / muted / accent */
-  --ink-600: 210 18% 18%; /* border / input */
+  /* Superficies (tono suavizado: menos negro puro, saltos más graduales) */
+  --ink-950: 212 20% 8%;
+  --ink-900: 212 18% 11%; /* background */
+  --ink-800: 212 17% 14%; /* card / popover */
+  --ink-700: 210 16% 18%; /* secondary / muted / accent */
+  --ink-600: 210 14% 23%; /* border / input */
 
-  /* Texto */
-  --foreground: 210 20% 96%;
-  --mist: 215 15% 65%; /* muted-foreground (dark) */
-  --mist-dim: 215 12% 45%; /* muted-foreground (light) */
+  /* Texto (mayor contraste de lectura sobre fondo oscuro) */
+  --foreground: 210 20% 97%;
+  --mist: 215 16% 74%; /* muted-foreground (dark) */
+  --mist-dim: 215 14% 57%; /* muted-foreground (light) */
 
   --destructive: 0 72% 55%;
 }

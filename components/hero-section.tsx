@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Bot, Cloud, Code2, MapPin, Palette } from "lucide-react";
 import { site } from "@/lib/site";
@@ -123,10 +124,10 @@ export function HeroSection() {
           transition={{ duration: 0.7, delay: 0.45 }}
           className="mt-10 flex flex-col gap-4 sm:flex-row"
         >
-          <button type="button" className="btn-grad group" onClick={() => scrollToId("contact")}>
+          <Link href="/contacto" className="btn-grad group">
             Cotizar mi proyecto
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </button>
+          </Link>
           <button type="button" className="btn-ghost" onClick={() => scrollToId("services")}>
             Ver servicios
           </button>

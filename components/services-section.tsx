@@ -1,7 +1,8 @@
 "use client";
 
-import { ArrowUpRight, Bot, Cloud, Code2, Globe, Palette, Zap } from "lucide-react";
-import { Reveal, SectionHeading, scrollToId } from "@/components/ui/primitives";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Bot, Cloud, Code2, Globe, Palette, Zap } from "lucide-react";
+import { Reveal, SectionHeading } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 
 const services = [
@@ -68,9 +69,8 @@ export function ServicesSection() {
               delay={(i % 3) * 0.08}
               className={cn(s.featured && "md:col-span-2 lg:row-span-2", s.wide && "md:col-span-2 lg:col-span-1")}
             >
-              <button
-                type="button"
-                onClick={() => scrollToId("contact")}
+              <Link
+                href="/contacto"
                 className={cn(
                   "card card-hover group flex h-full w-full flex-col overflow-hidden p-7 text-left",
                   s.featured && "bg-gradient-to-br from-primary/15 via-ink-700/60 to-primary-soft/10 lg:p-10"
@@ -120,10 +120,17 @@ export function ServicesSection() {
                     ))}
                   </div>
                 )}
-              </button>
+              </Link>
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="mt-10 flex justify-center">
+          <Link href="/servicios" className="btn-ghost group">
+            Ver todos los servicios
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

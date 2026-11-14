@@ -122,7 +122,7 @@ export function ContactSection() {
     };
 
   return (
-    <section id="contact" className="relative overflow-hidden px-6 py-24 lg:py-32">
+    <section id="contact" className="relative overflow-hidden px-6 pb-24 pt-36 lg:pb-32">
       <GlowBackdrop />
 
       <div className="relative mx-auto max-w-6xl">

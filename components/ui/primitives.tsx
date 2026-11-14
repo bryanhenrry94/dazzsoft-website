@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, type HTMLMotionProps } from "framer-motion";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -77,6 +78,52 @@ export function SectionHeading({
         </p>
       )}
     </Reveal>
+  );
+}
+
+/** Cabecera estándar para páginas internas: breadcrumb + eyebrow + título + descripción. */
+export function PageHero({
+  eyebrow,
+  title,
+  description,
+  breadcrumbs,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  description?: ReactNode;
+  breadcrumbs: { label: string; href?: string }[];
+}) {
+  return (
+    <header className="relative overflow-hidden px-6 pb-14 pt-36 lg:pb-20">
+      <GlowBackdrop />
+      <div className="relative mx-auto max-w-4xl text-center">
+        <nav aria-label="Breadcrumb" className="mb-6 flex items-center justify-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-mist-dim">
+          {breadcrumbs.map((b, i) => (
+            <span key={`${b.label}-${i}`} className="flex items-center gap-2">
+              {i > 0 && <span className="text-mist-dim/60">/</span>}
+              {b.href ? (
+                <Link href={b.href} className="transition-colors hover:text-mist-light">
+                  {b.label}
+                </Link>
+              ) : (
+                <span className="text-mist-light">{b.label}</span>
+              )}
+            </span>
+          ))}
+        </nav>
+        <Reveal className="flex flex-col items-center gap-5">
+          <Eyebrow tone="primary-soft">{eyebrow}</Eyebrow>
+          <h1 className="max-w-3xl text-balance font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl lg:text-6xl">
+            {title}
+          </h1>
+          {description && (
+            <p className="max-w-2xl text-pretty text-lg leading-relaxed text-mist">
+              {description}
+            </p>
+          )}
+        </Reveal>
+      </div>
+    </header>
   );
 }
 
