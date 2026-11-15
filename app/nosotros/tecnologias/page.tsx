@@ -11,11 +11,19 @@ export const metadata: Metadata = {
 };
 
 const stack = [
-  { icon: Code2, title: "Frontend", items: ["Next.js", "React", "Tailwind CSS"] },
+  {
+    icon: Code2,
+    title: "Frontend",
+    items: ["Next.js", "React", "Tailwind CSS"],
+  },
   { icon: Server, title: "Backend", items: ["Node.js", "APIs REST"] },
   { icon: Database, title: "Datos", items: ["PostgreSQL", "SQL Server"] },
   { icon: Cloud, title: "Cloud & DevOps", items: ["AWS", "Docker", "CI/CD"] },
-  { icon: Bot, title: "IA & Automatización", items: ["APIs de modelos de lenguaje", "RPA"] },
+  {
+    icon: Bot,
+    title: "IA & Automatización",
+    items: ["APIs de modelos de lenguaje", "RPA"],
+  },
 ];
 
 export default function TecnologiasPage() {
@@ -31,13 +39,14 @@ export default function TecnologiasPage() {
         eyebrow="Stack tecnológico"
         title={
           <>
-            El stack que usamos <span className="grad">para construir tu software</span>
+            El stack que usamos{" "}
+            <span className="grad">para construir tu software</span>
           </>
         }
         description="Elegimos la tecnología según el problema que resolvemos, no al revés."
       />
 
-      <section className="relative px-6 pb-24 lg:pb-32">
+      <section className="relative px-6 pb-24 lg:pb-32 mt-4">
         <div className="mx-auto max-w-5xl space-y-10">
           {stack.map(({ icon: Icon, title, items }, i) => (
             <Reveal key={title} delay={i * 0.06}>

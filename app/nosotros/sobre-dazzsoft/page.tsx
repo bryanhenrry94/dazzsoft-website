@@ -68,7 +68,7 @@ export default function SobreDazzsoftPage() {
               forma en que cada cliente realmente opera."
       />
 
-      <section className="relative px-6 pb-24 lg:pb-32">
+      <section className="relative px-6 pb-24 lg:pb-32 mt-4">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-5 md:grid-cols-3">
             {pillars.map(({ icon: Icon, title, text }, i) => (

@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Bot, Cloud, Code2, Sparkles, Workflow } from "lucide-react";
+import {
+  ArrowUpRight,
+  Bot,
+  Cloud,
+  Code2,
+  Sparkles,
+  Workflow,
+} from "lucide-react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { PageHero, Reveal } from "@/components/ui/primitives";
@@ -29,13 +36,14 @@ export default function ServiciosPage() {
         eyebrow="Servicios"
         title={
           <>
-            Todo lo que tu empresa necesita, <span className="grad">en un solo equipo</span>
+            Todo lo que tu empresa necesita,{" "}
+            <span className="grad">en un solo equipo</span>
           </>
         }
         description="Desde la idea hasta producción: diseñamos, desarrollamos, desplegamos y acompañamos tu crecimiento."
       />
 
-      <section className="relative px-6 pb-24 lg:pb-32">
+      <section className="relative px-6 pb-24 lg:pb-32 mt-4">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service, i) => {
@@ -52,8 +60,12 @@ export default function ServiciosPage() {
                       </div>
                       <ArrowUpRight className="h-5 w-5 text-mist-dim transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-soft" />
                     </div>
-                    <h3 className="mt-6 font-display text-xl font-bold">{service.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-mist">{service.summary}</p>
+                    <h3 className="mt-6 font-display text-xl font-bold">
+                      {service.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-mist">
+                      {service.summary}
+                    </p>
                   </Link>
                 </Reveal>
               );

@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Bot, CheckCircle2, Cloud, Code2, Sparkles, Workflow } from "lucide-react";
+import {
+  Bot,
+  CheckCircle2,
+  Cloud,
+  Code2,
+  Sparkles,
+  Workflow,
+} from "lucide-react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { PageHero, Reveal } from "@/components/ui/primitives";
@@ -60,7 +67,7 @@ export default async function ServiceDetailPage({
         description={service.description}
       />
 
-      <section className="relative px-6 pb-24 lg:pb-32">
+      <section className="relative px-6 pb-24 lg:pb-32 mt-4">
         <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[1.6fr_1fr]">
           <div className="space-y-10">
             <Reveal>
@@ -68,7 +75,10 @@ export default async function ServiceDetailPage({
                 <h2 className="font-display text-xl font-bold">El problema</h2>
                 <ul className="mt-5 space-y-3">
                   {service.painPoints.map((p) => (
-                    <li key={p} className="flex items-start gap-3 text-sm leading-relaxed text-mist">
+                    <li
+                      key={p}
+                      className="flex items-start gap-3 text-sm leading-relaxed text-mist"
+                    >
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-soft shadow-[0_0_8px_hsl(var(--primary-soft))]" />
                       {p}
                     </li>
@@ -79,7 +89,9 @@ export default async function ServiceDetailPage({
 
             <Reveal delay={0.08}>
               <div className="card p-6 md:p-8">
-                <h2 className="font-display text-xl font-bold">Cómo trabajamos</h2>
+                <h2 className="font-display text-xl font-bold">
+                  Cómo trabajamos
+                </h2>
                 <div className="mt-6 space-y-6">
                   {service.approach.map((step, i) => (
                     <div key={step.title} className="flex gap-4">
@@ -88,7 +100,9 @@ export default async function ServiceDetailPage({
                       </div>
                       <div>
                         <h3 className="font-semibold">{step.title}</h3>
-                        <p className="mt-1 text-sm leading-relaxed text-mist">{step.description}</p>
+                        <p className="mt-1 text-sm leading-relaxed text-mist">
+                          {step.description}
+                        </p>
                       </div>
                     </div>
                   ))}
@@ -98,10 +112,15 @@ export default async function ServiceDetailPage({
 
             <Reveal delay={0.16}>
               <div className="card p-6 md:p-8">
-                <h2 className="font-display text-xl font-bold">Qué entregamos</h2>
+                <h2 className="font-display text-xl font-bold">
+                  Qué entregamos
+                </h2>
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                   {service.deliverables.map((d) => (
-                    <li key={d} className="flex items-start gap-3 text-sm leading-relaxed text-mist">
+                    <li
+                      key={d}
+                      className="flex items-start gap-3 text-sm leading-relaxed text-mist"
+                    >
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary-soft" />
                       {d}
                     </li>
@@ -141,7 +160,9 @@ export default async function ServiceDetailPage({
                         key={item.label}
                         className="flex items-center justify-between gap-3 px-3 py-2.5"
                       >
-                        <span className="text-xs text-mist md:text-sm">{item.label}</span>
+                        <span className="text-xs text-mist md:text-sm">
+                          {item.label}
+                        </span>
                         <span className="grad whitespace-nowrap font-mono text-xs font-semibold md:text-sm">
                           {item.value}
                         </span>
@@ -170,7 +191,10 @@ export default async function ServiceDetailPage({
                 </div>
               )}
 
-              <Link href="/contacto" className="btn-grad w-full !px-5 !py-3 !text-sm">
+              <Link
+                href="/contacto"
+                className="btn-grad w-full !px-5 !py-3 !text-sm"
+              >
                 Cotizar este servicio
               </Link>
             </div>

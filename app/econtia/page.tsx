@@ -48,7 +48,7 @@ export default function EcontiaPage() {
         description="La plataforma de gestión empresarial creada por DAZZSOFT para simplificar la gestión financiera de tu empresa."
       />
 
-      <section className="relative overflow-hidden px-6 pb-24 lg:pb-32">
+      <section className="relative overflow-hidden px-6 pb-24 lg:pb-32 mt-4">
         <div className="pointer-events-none absolute -left-40 top-1/3 h-[500px] w-[500px] rounded-full bg-primary/15 blur-[100px]" />
 
         <div className="relative mx-auto grid max-w-6xl items-start gap-14 lg:grid-cols-[1fr_1.15fr]">
@@ -62,14 +62,19 @@ export default function EcontiaPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold">{title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-mist">{description}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-mist">
+                        {description}
+                      </p>
                     </div>
                   </div>
                 </div>
               </Reveal>
             ))}
 
-            <Reveal delay={0.3} className="flex flex-col gap-3 pt-2 sm:flex-row">
+            <Reveal
+              delay={0.3}
+              className="flex flex-col gap-3 pt-2 sm:flex-row"
+            >
               <a
                 href="https://www.econtia.com"
                 target="_blank"

@@ -42,17 +42,20 @@ const whyScrum = [
   {
     icon: Repeat,
     title: "Sprints cortos",
-    description: "Dividimos el proyecto en ciclos breves para que el avance sea visible y medible desde el inicio.",
+    description:
+      "Dividimos el proyecto en ciclos breves para que el avance sea visible y medible desde el inicio.",
   },
   {
     icon: PlayCircle,
     title: "Demos frecuentes",
-    description: "Al final de cada sprint ves funcionalidad real en funcionamiento, no solo un reporte de avance.",
+    description:
+      "Al final de cada sprint ves funcionalidad real en funcionamiento, no solo un reporte de avance.",
   },
   {
     icon: MessageSquare,
     title: "Comunicación constante",
-    description: "Mantenemos contacto continuo contigo durante todo el proyecto, sin sorpresas de último momento.",
+    description:
+      "Mantenemos contacto continuo contigo durante todo el proyecto, sin sorpresas de último momento.",
   },
 ];
 
@@ -69,13 +72,14 @@ export default function MetodologiaPage() {
         eyebrow="Cómo trabajamos"
         title={
           <>
-            De la idea a producción, <span className="grad">en sprints cortos</span>
+            De la idea a producción,{" "}
+            <span className="grad">en sprints cortos</span>
           </>
         }
         description="Un proceso transparente: sabes en qué estamos trabajando y qué viene después."
       />
 
-      <section className="relative px-6 pb-20 lg:pb-28">
+      <section className="relative px-6 pb-20 lg:pb-28 mt-4">
         <div className="mx-auto max-w-6xl">
           <div className="relative">
             <div className="absolute left-[23px] top-0 h-full w-px bg-gradient-to-b from-primary via-primary-soft to-transparent lg:left-0 lg:top-[23px] lg:h-px lg:w-full lg:bg-gradient-to-r" />
@@ -88,8 +92,12 @@ export default function MetodologiaPage() {
                       {String(i + 1).padStart(2, "0")}
                     </div>
                     <div className="lg:mt-6">
-                      <h3 className="font-display text-xl font-bold">{step.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-mist">{step.description}</p>
+                      <h3 className="font-display text-xl font-bold">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-mist">
+                        {step.description}
+                      </p>
                     </div>
                   </div>
                 </Reveal>
@@ -106,9 +114,10 @@ export default function MetodologiaPage() {
               Por qué trabajamos con <span className="grad">Scrum</span>
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-mist">
-              Scrum es el marco que sostiene nuestros sprints: nos ayuda a mantener el ritmo de
-              entrega, mostrar avances reales con frecuencia y conversar contigo de forma
-              continua a lo largo del proyecto.
+              Scrum es el marco que sostiene nuestros sprints: nos ayuda a
+              mantener el ritmo de entrega, mostrar avances reales con
+              frecuencia y conversar contigo de forma continua a lo largo del
+              proyecto.
             </p>
           </Reveal>
 
@@ -117,8 +126,12 @@ export default function MetodologiaPage() {
               <Reveal key={title} delay={i * 0.08}>
                 <div className="card h-full p-7">
                   <Icon className="h-7 w-7 text-primary-soft" />
-                  <h3 className="mt-5 font-display text-lg font-bold">{title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-mist">{description}</p>
+                  <h3 className="mt-5 font-display text-lg font-bold">
+                    {title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-mist">
+                    {description}
+                  </p>
                 </div>
               </Reveal>
             ))}

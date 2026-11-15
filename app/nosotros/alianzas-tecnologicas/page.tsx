@@ -60,7 +60,7 @@ export default function AlianzasTecnologicasPage() {
         description="No elegimos tecnología por moda: usamos plataformas probadas para que cada proyecto sea confiable, seguro y fácil de mantener en el tiempo."
       />
 
-      <section className="relative px-6 pb-24 lg:pb-32">
+      <section className="relative px-6 pb-24 lg:pb-32 mt-4">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-5 md:grid-cols-2">
             {groups.map(({ icon: Icon, title, items, description }, i) => (
@@ -72,7 +72,9 @@ export default function AlianzasTecnologicasPage() {
                     </div>
                     <h3 className="font-display text-xl font-bold">{title}</h3>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-mist">{description}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-mist">
+                    {description}
+                  </p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {items.map((item) => (
                       <span
