@@ -14,11 +14,23 @@ const faqs = [
   },
   {
     q: "¿Cuánto tiempo toma un proyecto?",
-    a: "Trabajamos con Scrum en sprints cortos, así que verás avances funcionales desde las primeras semanas. El tiempo total se define junto contigo según las prioridades del proyecto.",
+    a: "Trabajamos en sprints de 2 semanas con entregas funcionales desde el inicio, y la mayoría de proyectos llega a un MVP en producción entre 8 y 12 semanas. El alcance y el calendario final se definen en la propuesta.",
+  },
+  {
+    q: "¿De quién es el código fuente al terminar el proyecto?",
+    a: "Suyo. El código fuente y la documentación del sistema le pertenecen a su empresa desde la entrega, para que no dependa de nosotros para seguir operando o cambiar de proveedor en el futuro.",
   },
   {
     q: "¿Qué tecnologías utilizan?",
     a: "Elegimos la tecnología según tu caso: aplicaciones web modernas, APIs, bases de datos, contenedores Docker, servicios cloud y herramientas de automatización RPA.",
+  },
+  {
+    q: "¿También implementan inteligencia artificial?",
+    a: "Sí. Integramos modelos de lenguaje en los sistemas que ya usas —búsqueda semántica, clasificación de documentos, respuestas automáticas— y construimos agentes capaces de ejecutar tareas completas conectados a tu información real, no solo responder preguntas.",
+  },
+  {
+    q: "¿Cómo funciona la automatización RPA?",
+    a: "Mapeamos la tarea manual junto a tu equipo, construimos un robot que la replica y lo corremos en paralelo al proceso actual hasta confirmar que los resultados coinciden, antes de ponerlo en producción.",
   },
   {
     q: "¿Ofrecen soporte después del lanzamiento?",

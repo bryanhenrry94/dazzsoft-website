@@ -9,6 +9,7 @@ export type Service = {
   deliverables: string[];
   techStack: string[];
   relatedCaseSlugs: string[];
+  commitments?: { label: string; value: string }[];
 };
 
 export const services: Service[] = [
@@ -39,6 +40,12 @@ export const services: Service[] = [
     ],
     techStack: ["Next.js", "Node.js", "APIs REST", "PostgreSQL / SQL Server"],
     relatedCaseSlugs: ["vsynergy-erp-edehsa", "ci-systeem-cio", "desarrollo-software-generali-ecuador"],
+    commitments: [
+      { label: "Entregas funcionales", value: "cada 2 semanas" },
+      { label: "MVP en producción", value: "8 a 12 semanas" },
+      { label: "Código fuente", value: "es suyo" },
+      { label: "Soporte", value: "equipo propio" },
+    ],
   },
   {
     slug: "implementacion-de-ia",

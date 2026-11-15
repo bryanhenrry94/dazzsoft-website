@@ -130,6 +130,27 @@ export default async function ServiceDetailPage({
                 </div>
               </div>
 
+              {service.commitments && service.commitments.length > 0 && (
+                <div>
+                  <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-mist-dim">
+                    Lo que se pacta por escrito
+                  </h3>
+                  <div className="mt-3 divide-y divide-primary/10 overflow-hidden rounded-xl border border-primary/15">
+                    {service.commitments.map((item) => (
+                      <div
+                        key={item.label}
+                        className="flex items-center justify-between gap-3 px-3 py-2.5"
+                      >
+                        <span className="text-xs text-mist md:text-sm">{item.label}</span>
+                        <span className="grad whitespace-nowrap font-mono text-xs font-semibold md:text-sm">
+                          {item.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {service.relatedCaseSlugs.length > 0 && (
                 <div>
                   <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-mist-dim">
