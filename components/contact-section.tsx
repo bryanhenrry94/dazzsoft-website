@@ -30,6 +30,7 @@ const serviceOptions = [
   "DevOps & Cloud",
   "Consultoría tecnológica",
   "Econtia (facturación y contabilidad)",
+  "Efirmex (API de facturación electrónica)",
   "Aún no lo sé",
 ];
 

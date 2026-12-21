@@ -4,7 +4,15 @@ export type NavChild = { label: string; href: string };
 export type NavItem = { label: string; href: string; children?: NavChild[] };
 
 export const navItems: NavItem[] = [
-  { label: "Econtia", href: "/econtia" },
+  {
+    label: "Productos",
+    href: "/productos",
+    children: [
+      { label: "Todos los productos", href: "/productos" },
+      { label: "Econtia · Facturación y contabilidad", href: "/econtia" },
+      { label: "Efirmex · API de facturación electrónica", href: "/efirmex" },
+    ],
+  },
   {
     label: "Servicios",
     href: "/servicios",

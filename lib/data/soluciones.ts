@@ -1,6 +1,6 @@
 export type Solucion = {
   slug: string;
-  icon: "building" | "receipt" | "headset" | "bot";
+  icon: "building" | "receipt" | "headset" | "bot" | "code";
   title: string;
   summary: string;
   description: string;
@@ -76,6 +76,22 @@ export const soluciones: Solucion[] = [
     serviceSlugs: ["desarrollo-de-software-a-medida"],
     caseSlug: "econtia",
     href: "/econtia",
+  },
+  {
+    slug: "api-facturacion-electronica",
+    icon: "code",
+    title: "API de facturación electrónica",
+    summary:
+      "Emite comprobantes del SRI desde tu propio sistema enviando un JSON, con Efirmex.",
+    description:
+      "Para ERP, SaaS y puntos de venta que necesitan facturar electrónicamente sin construir la integración con el SRI. Con Efirmex, tu sistema envía los datos en JSON y la API genera el XML, lo firma, lo autoriza con el SRI y entrega el RIDE a tu cliente.",
+    idealFor: [
+      "Empresas de software que quieren ofrecer facturación electrónica en su producto",
+      "ERP y puntos de venta propios que deben emitir comprobantes del SRI",
+      "Equipos que no quieren mantener XML, firmas ni reintentos contra el SRI",
+    ],
+    serviceSlugs: ["desarrollo-de-software-a-medida"],
+    href: "/efirmex",
   },
 ];
 

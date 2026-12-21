@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { SVGProps } from "react";
-import { Instagram, Linkedin, Mail, MapPin, Phone, Receipt } from "lucide-react";
+import { FileCode2, Instagram, Linkedin, Mail, MapPin, Phone, Receipt } from "lucide-react";
 import { site } from "@/lib/site";
 
 function TikTokIcon(props: SVGProps<SVGSVGElement>) {
@@ -83,15 +83,20 @@ export function Footer() {
 
           <div>
             <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-mist-dim">Productos</h3>
-            <a
-              href="https://www.econtia.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-sm text-mist transition-colors hover:text-white"
-            >
-              <Receipt className="h-4 w-4 text-primary-soft" />
-              Econtia · Facturación y Contabilidad
-            </a>
+            <ul className="mt-4 space-y-2.5">
+              <li>
+                <Link href="/econtia" className="inline-flex items-center gap-2 text-sm text-mist transition-colors hover:text-white">
+                  <Receipt className="h-4 w-4 text-primary-soft" />
+                  Econtia · Facturación y Contabilidad
+                </Link>
+              </li>
+              <li>
+                <Link href="/efirmex" className="inline-flex items-center gap-2 text-sm text-mist transition-colors hover:text-white">
+                  <FileCode2 className="h-4 w-4 text-primary-soft" />
+                  Efirmex · API de facturación SRI
+                </Link>
+              </li>
+            </ul>
           </div>
 
           <div>

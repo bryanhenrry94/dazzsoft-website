@@ -5,7 +5,7 @@ import { ProblemSection } from "@/components/problem-section";
 // import { SolutionNetworkSection } from "@/components/solution-network-section";
 import { HowWeBuildSection } from "@/components/how-we-build-section";
 import { ServicesSection } from "@/components/services-section";
-import { EcontiaSection } from "@/components/econtia-section";
+import { ProductsSection } from "@/components/products-section";
 import { WhyChooseUsSection } from "@/components/why-choose-us-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
 import { FaqSection } from "@/components/faq-section";
@@ -19,7 +19,7 @@ export default function Home() {
       <Navigation />
       <HeroSection />
       <ClientsSection />
-      <EcontiaSection />
+      <ProductsSection />
       <ServicesSection />
       <HowWeBuildSection />
       <ProblemSection />

@@ -16,7 +16,7 @@ const stats = [
   { value: "7", label: "Especialistas técnicos" },
   years > 0
     ? { value: `${years}+`, label: "Años de experiencia" }
-    : { value: "1", label: "Producto propio: Econtia" },
+    : { value: "2", label: "Productos propios" },
 ];
 
 const floating = [

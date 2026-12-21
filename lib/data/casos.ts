@@ -21,7 +21,7 @@ export const casos: CaseStudy[] = [
     sector: "Facturación y contabilidad",
     summary:
       "Plataforma propia de facturación electrónica y contabilidad en la nube, construida para simplificar la gestión financiera de pequeñas y medianas empresas.",
-    image: "/images/projects/econtia-webapp.png",
+    image: "/images/projects/econtia-documentos.webp",
     externalLink: "https://www.econtia.com",
     challenge:
       "Muchas pymes gestionan su facturación y contabilidad en hojas de cálculo o sistemas desconectados, lo que dificulta tener información financiera confiable y al día.",
@@ -41,7 +41,7 @@ export const casos: CaseStudy[] = [
     sector: "Cobranzas",
     summary:
       "Portal de clientes para una empresa de cobranzas en Países Bajos: gestión extrajudicial y judicial de casos, acuerdos de pago y chat con el cliente.",
-    image: "/images/projects/centraalinning.png",
+    image: "/images/projects/cfsb-mijn-dossiers.png",
     challenge:
       "La empresa necesitaba un portal propio donde sus clientes pudieran dar seguimiento a casos de cobranza, negociar acuerdos de pago y comunicarse directamente, reduciendo la carga del equipo de atención.",
     solution:

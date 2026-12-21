@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Bot, Building2, Headset, Receipt } from "lucide-react";
+import { Bot, Building2, FileCode2, Headset, Receipt } from "lucide-react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { PageHero, Reveal } from "@/components/ui/primitives";
@@ -9,7 +9,7 @@ import { soluciones } from "@/lib/data/soluciones";
 export const metadata: Metadata = {
   title: "Soluciones | DAZZSOFT",
   description:
-    "Soluciones de software pensadas para cómo opera tu negocio: ERP, cobranza y atención al cliente, automatización de procesos, facturación y contabilidad.",
+    "Soluciones de software pensadas para cómo opera tu negocio: ERP, cobranza y atención al cliente, automatización de procesos, facturación y contabilidad, y API de facturación electrónica.",
 };
 
 const iconMap = {
@@ -17,6 +17,7 @@ const iconMap = {
   receipt: Receipt,
   headset: Headset,
   bot: Bot,
+  code: FileCode2,
 };
 
 export default function SolucionesPage() {
