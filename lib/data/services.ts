@@ -10,6 +10,8 @@ export type Service = {
   techStack: string[];
   relatedCaseSlugs: string[];
   commitments?: { label: string; value: string }[];
+  /** Producto propio que sirve de ejemplo real del servicio. */
+  showcase?: { href: string; image: string; imageAlt: string; title: string; description: string };
 };
 
 export const services: Service[] = [
@@ -49,6 +51,14 @@ export const services: Service[] = [
   },
   {
     slug: "implementacion-de-ia",
+    showcase: {
+      href: "/ai-office",
+      image: "/images/projects/ai-office-dashboard.webp",
+      imageAlt: "Centro de operaciones de AI Office con el estado de los agentes de IA y las tareas del equipo",
+      title: "Así usamos la IA en nuestro propio equipo",
+      description:
+        "AI Office es la oficina virtual donde DAZZSOFT trabaja con 10 agentes de IA: planifican proyectos, redactan análisis y entregan resultados que una persona revisa y aprueba.",
+    },
     icon: "sparkles",
     title: "Implementación de IA",
     summary:
@@ -77,6 +87,14 @@ export const services: Service[] = [
   },
   {
     slug: "agentes-ia-para-empresas",
+    showcase: {
+      href: "/ai-office",
+      image: "/images/projects/ai-office-office.webp",
+      imageAlt: "Oficina virtual de AI Office en pixel art con el equipo humano y los agentes de IA en sus escritorios",
+      title: "Mira agentes de IA trabajando de verdad",
+      description:
+        "En AI Office, nuestros 10 agentes (desarrollo, DevOps, calidad, soporte, finanzas y más) reciben tareas, colaboran entre sí y piden aprobación antes de cada acción importante.",
+    },
     icon: "bot",
     title: "Agentes IA para empresas",
     summary:

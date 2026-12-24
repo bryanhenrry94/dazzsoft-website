@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  ArrowRight,
   Bot,
   CheckCircle2,
   Cloud,
@@ -128,6 +130,41 @@ export default async function ServiceDetailPage({
                 </ul>
               </div>
             </Reveal>
+
+            {service.showcase && (
+              <Reveal delay={0.2}>
+                <Link
+                  href={service.showcase.href}
+                  className="card card-hover group block overflow-hidden"
+                >
+                  <div className="overflow-hidden border-b border-primary/15 bg-ink-900">
+                    <Image
+                      src={service.showcase.image}
+                      alt={service.showcase.imageAlt}
+                      width={2698}
+                      height={1562}
+                      sizes="(min-width: 1024px) 600px, 100vw"
+                      className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                  <div className="p-6 md:p-8">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary-soft">
+                      Ejemplo real · AI Office
+                    </p>
+                    <h2 className="mt-3 font-display text-xl font-bold md:text-2xl">
+                      {service.showcase.title}
+                    </h2>
+                    <p className="mt-3 text-sm leading-relaxed text-mist">
+                      {service.showcase.description}
+                    </p>
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary-soft">
+                      Conocer AI Office
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            )}
           </div>
 
           <Reveal delay={0.1} className="lg:self-start">

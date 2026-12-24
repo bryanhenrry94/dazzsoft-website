@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/productos`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/econtia`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/efirmex`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/ai-office`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/servicios`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     ...services.map((s) => ({
       url: `${base}/servicios/${s.slug}`,

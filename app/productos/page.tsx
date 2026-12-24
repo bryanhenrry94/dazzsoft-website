@@ -6,9 +6,9 @@ import { PageHero, Reveal } from "@/components/ui/primitives";
 import { ProductsGrid } from "@/components/products-section";
 
 export const metadata: Metadata = {
-  title: "Productos — Econtia y Efirmex | DAZZSOFT",
+  title: "Productos — Econtia, Efirmex y AI Office | DAZZSOFT",
   description:
-    "Productos propios de DAZZSOFT: Econtia, la plataforma de facturación y contabilidad en la nube, y Efirmex, la API de facturación electrónica.",
+    "Productos propios de DAZZSOFT: Econtia, la plataforma de facturación y contabilidad en la nube; Efirmex, la API de facturación electrónica; y AI Office, la oficina virtual de agentes de inteligencia artificial.",
 };
 
 const comparison = [
@@ -26,6 +26,13 @@ const comparison = [
     detail:
       "Conecta tu sistema a la API y emite comprobantes electrónicos autorizados por el SRI enviando solo un JSON.",
   },
+  {
+    question: "¿Quieres que tu equipo trabaje junto a agentes de IA?",
+    answer: "AI Office",
+    href: "/ai-office",
+    detail:
+      "Mira cómo nuestro equipo organiza proyectos y tareas con 10 agentes de inteligencia artificial, y conversemos sobre llevarlo a tu empresa.",
+  },
 ];
 
 export default function ProductosPage() {
@@ -40,7 +47,7 @@ export default function ProductosPage() {
             Nuestros <span className="grad">productos</span>
           </>
         }
-        description="Plataformas que DAZZSOFT diseña, desarrolla y opera para simplificar la facturación electrónica y la gestión financiera de las empresas."
+        description="Plataformas que DAZZSOFT diseña, desarrolla y opera para simplificar la facturación electrónica, la gestión financiera y el trabajo en equipo con inteligencia artificial."
       />
 
       <section className="relative px-6 pb-20 pt-10 lg:pb-28">
@@ -56,7 +63,7 @@ export default function ProductosPage() {
               ¿Cuál es para ti?
             </h2>
           </Reveal>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
             {comparison.map((c, i) => (
               <Reveal key={c.answer} delay={i * 0.08}>
                 <Link

@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
 import { Reveal, SectionHeading } from "@/components/ui/primitives";
 import { productos } from "@/lib/data/productos";
 
-/** Tarjetas de Econtia y Efirmex. Se usa en la home y en /productos. */
+/** Tarjetas de Econtia, Efirmex y AI Office. Se usa en la home y en /productos. */
 export function ProductsGrid() {
-  const [econtia, efirmex] = productos;
+  const [econtia, efirmex, aiOffice] = productos;
 
   return (
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
@@ -77,6 +77,30 @@ export function ProductsGrid() {
           </div>
         </article>
       </Reveal>
+
+      {/* AI Office: ocupa todo el ancho */}
+      <Reveal delay={0.08} className="min-w-0 lg:col-span-2">
+        <article className="card group relative grid items-center gap-10 overflow-hidden p-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-[90px]" />
+          <div className="relative">
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary-soft/30 bg-primary-soft/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-primary-soft">
+              <Sparkles className="h-3 w-3" />
+              Inteligencia artificial · Uso interno
+            </span>
+            <ProductCopy producto={aiOffice} />
+          </div>
+          <div className="relative overflow-hidden rounded-xl border border-primary/20 bg-ink-900 shadow-2xl">
+            <Image
+              src="/images/projects/ai-office-office.webp"
+              alt="Oficina virtual de AI Office: un mapa en pixel art donde el equipo humano y los agentes de IA trabajan en sus escritorios"
+              width={2692}
+              height={1570}
+              sizes="(min-width: 1024px) 600px, 100vw"
+              className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+          </div>
+        </article>
+      </Reveal>
     </div>
   );
 }
@@ -134,7 +158,7 @@ export function ProductsSection() {
               Software que <span className="grad">construimos y operamos</span>
             </>
           }
-          description="Además de desarrollar a medida, creamos nuestros propios productos para la facturación electrónica y la gestión financiera de las empresas en Ecuador."
+          description="Además de desarrollar a medida, creamos nuestros propios productos: facturación electrónica, gestión financiera y equipos de trabajo potenciados con inteligencia artificial."
         />
         <ProductsGrid />
       </div>

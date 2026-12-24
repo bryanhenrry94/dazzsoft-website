@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { SVGProps } from "react";
-import { FileCode2, Instagram, Linkedin, Mail, MapPin, Phone, Receipt } from "lucide-react";
+import { Bot, FileCode2, Instagram, Linkedin, Mail, MapPin, Phone, Receipt } from "lucide-react";
 import { site } from "@/lib/site";
 
 function TikTokIcon(props: SVGProps<SVGSVGElement>) {
@@ -94,6 +94,12 @@ export function Footer() {
                 <Link href="/efirmex" className="inline-flex items-center gap-2 text-sm text-mist transition-colors hover:text-white">
                   <FileCode2 className="h-4 w-4 text-primary-soft" />
                   Efirmex · API de facturación SRI
+                </Link>
+              </li>
+              <li>
+                <Link href="/ai-office" className="inline-flex items-center gap-2 text-sm text-mist transition-colors hover:text-white">
+                  <Bot className="h-4 w-4 text-primary-soft" />
+                  AI Office · Agentes de IA
                 </Link>
               </li>
             </ul>

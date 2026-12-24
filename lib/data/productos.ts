@@ -1,5 +1,5 @@
 export type Producto = {
-  slug: "econtia" | "efirmex";
+  slug: "econtia" | "efirmex" | "ai-office";
   name: string;
   tagline: string;
   description: string;
@@ -44,5 +44,21 @@ export const productos: Producto[] = [
     href: "/efirmex",
     externalUrl: "https://efirmex.com",
     externalLabel: "efirmex.com",
+  },  {
+    slug: "ai-office",
+    name: "AI Office",
+    tagline: "Oficina virtual de agentes de IA",
+    description:
+      "La oficina virtual donde nuestro equipo y 10 agentes de inteligencia artificial planifican proyectos, se reparten tareas y entregan resultados, siempre con la aprobación de una persona.",
+    audience:
+      "Hoy la usamos en DAZZSOFT. Es un ejemplo de lo que podemos construir para que tu equipo trabaje mejor con IA.",
+    features: [
+      "10 agentes de IA con roles y memoria propios",
+      "Proyectos, sprints, Gantt y tareas en un solo lugar",
+      "Aprobación humana antes de cada acción importante",
+    ],
+    href: "/ai-office",
+    externalUrl: "https://office.dazzsoft.com",
+    externalLabel: "office.dazzsoft.com",
   },
 ];

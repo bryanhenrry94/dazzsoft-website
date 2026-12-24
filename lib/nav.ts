@@ -11,6 +11,7 @@ export const navItems: NavItem[] = [
       { label: "Todos los productos", href: "/productos" },
       { label: "Econtia · Facturación y contabilidad", href: "/econtia" },
       { label: "Efirmex · API de facturación electrónica", href: "/efirmex" },
+      { label: "AI Office · Oficina virtual de agentes de IA", href: "/ai-office" },
     ],
   },
   {
