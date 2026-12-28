@@ -29,25 +29,10 @@ export function ProductsGrid() {
         </article>
       </Reveal>
 
-      {/* Efirmex: Cyrus asoma por encima de la tarjeta */}
-      <Reveal delay={0.12} className="h-full min-w-0 pt-24 lg:pt-0">
-        <article className="card group relative flex h-full flex-col overflow-visible p-8">
-          <div className="pointer-events-none absolute -top-28 right-0 z-10 w-44 sm:-right-6 sm:w-52 lg:-top-32 lg:w-56">
-            <div className="absolute inset-6 rounded-full bg-primary/40 blur-3xl" />
-            <Image
-              src="/images/efirmex/cyrus-004.webp"
-              alt="Cyrus, la mascota de Efirmex, celebrando con los brazos arriba"
-              width={1024}
-              height={1024}
-              sizes="224px"
-              className="relative h-auto w-full animate-floaty drop-shadow-[0_18px_30px_rgba(0,0,0,0.45)]"
-            />
-          </div>
-
-          <div className="pt-12 sm:pr-40 sm:pt-0 lg:pr-36">
-            <ProductCopy producto={efirmex} />
-          </div>
-
+      {/* Efirmex */}
+      <Reveal delay={0.12} className="h-full min-w-0">
+        <article className="card group relative flex h-full flex-col overflow-hidden p-8">
+          <ProductCopy producto={efirmex} />
           <div className="relative mt-8 overflow-hidden rounded-xl border border-primary/20 bg-ink-950 font-mono text-[12px] leading-relaxed shadow-2xl">
             <div className="flex items-center gap-2 border-b border-primary/15 px-4 py-2.5 text-mist-dim">
               <span className="rounded bg-primary/20 px-1.5 py-0.5 text-[10px] font-semibold text-primary-soft">

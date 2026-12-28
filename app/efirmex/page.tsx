@@ -37,7 +37,8 @@ export const metadata: Metadata = {
 };
 
 const EFIRMEX = "https://efirmex.com";
-const SIGNUP = "https://app.efirmex.com/registro";
+// Alta asistida: no hay registro público; la cuenta de pruebas se pide por contacto.
+const SIGNUP = "https://efirmex.com/#contacto";
 const DOCS = "https://efirmex.com/docs";
 const QUICKSTART = "https://efirmex.com/docs/inicio-rapido";
 
@@ -136,54 +137,64 @@ const devFeatures = [
   },
 ];
 
+// Precios tomados de efirmex.com (packages/contracts/src/plans.ts del repo efirmex).
 const plans = [
   {
     name: "Pruebas",
     price: "Gratis",
     period: "",
+    note: "Sin tarjeta de crédito",
     description: "Para integrar y probar sin compromiso.",
+    cta: "Solicitar cuenta",
     features: [
-      "Emisión ilimitada en ambiente de pruebas",
-      "API y portal completos",
-      "Prueba de 14 días en producción",
-      "Sin tarjeta de crédito",
-    ],
-  },
-  {
-    name: "Portal",
-    price: "$50",
-    period: "/año",
-    description: "Para emitir desde la web, sin integrar nada.",
-    features: [
-      "Comprobantes ilimitados (uso justo)",
-      "Los 6 tipos de comprobantes",
-      "Envío de RIDE y XML al cliente",
-      "1 empresa (RUC) incluida",
+      "Ilimitados en el ambiente de pruebas",
+      "API, webhooks y portal de consulta",
+      "SRI de pruebas (celcer)",
+      "Producción al contratar un plan",
     ],
   },
   {
     name: "API Inicio",
-    price: "$290",
+    price: "$120",
     period: "/año",
-    description: "Para conectar tu ERP, SaaS o POS.",
-    highlight: true,
+    note: "o $12 al mes + IVA",
+    description: "Para conectar tu sistema, POS o tienda en línea.",
+    cta: "Contratar",
     features: [
-      "1.000 comprobantes al mes",
+      "500 comprobantes al mes",
       "API REST y webhooks",
       "Empresas ilimitadas",
-      "Portal incluido",
+      "Excedente: $0,02 por comprobante",
+    ],
+  },
+  {
+    name: "API Crecimiento",
+    price: "$290",
+    period: "/año",
+    note: "o $29 al mes + IVA",
+    description:
+      "Para sistemas que ya emiten a diario, para una o varias empresas.",
+    cta: "Contratar",
+    highlight: true,
+    features: [
+      "2.000 comprobantes al mes",
+      "API REST y webhooks",
+      "Empresas ilimitadas",
+      "Excedente: $0,015 por comprobante",
     ],
   },
   {
     name: "API Integrador",
-    price: "$990",
+    price: "$590",
     period: "/año",
-    description: "Para integradores con alto volumen.",
+    note: "o $59 al mes + IVA",
+    description: "Para ERP y SaaS que facturan por muchas empresas.",
+    cta: "Contratar",
     features: [
-      "5.000 comprobantes al mes",
+      "6.000 comprobantes al mes",
       "API REST y webhooks",
       "Empresas ilimitadas",
-      "Portal incluido",
+      "Excedente: $0,01 por comprobante",
     ],
   },
 ];
@@ -285,7 +296,7 @@ export default function EfirmexPage() {
     <main className="min-h-screen">
       <Navigation />
 
-      {/* Hero con Cyrus */}
+      {/* Hero */}
       <header className="relative overflow-hidden px-6 pb-20 pt-32 lg:pb-28 lg:pt-36">
         <GlowBackdrop />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
@@ -325,9 +336,10 @@ export default function EfirmexPage() {
               <span className="grad">por API</span>
             </h1>
             <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-mist">
-              Envías un JSON y Efirmex genera el XML, lo firma, lo autoriza con
-              el SRI y le entrega el RIDE a tu cliente. Conecta tu ERP, SaaS o
-              punto de venta en días, no en meses.
+              Una API REST para integradores: tu sistema envía un JSON y Efirmex
+              genera el XML, lo firma, lo autoriza con el SRI, le entrega el
+              RIDE a tu cliente y te devuelve el resultado. Conecta tu ERP, SaaS
+              o punto de venta en días, no en meses.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -337,7 +349,7 @@ export default function EfirmexPage() {
                 rel="noopener noreferrer"
                 className="btn-grad group"
               >
-                Crear cuenta de prueba
+                Solicitar cuenta de prueba
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
               <a
@@ -351,34 +363,48 @@ export default function EfirmexPage() {
               </a>
             </div>
             <p className="mt-4 text-sm text-mist-dim">
-              Gratis en ambiente de pruebas · Sin tarjeta de crédito
+              Sandbox gratis, sin tarjeta · Producción al contratar un plan
             </p>
           </Reveal>
 
+          {/* Flujo de un comprobante: del sistema del cliente al SRI */}
           <Reveal
             delay={0.15}
             className="relative mx-auto w-full max-w-[460px]"
           >
-            <div className="absolute inset-[12%] rounded-full bg-brand-grad opacity-40 blur-[70px]" />
-            <div className="absolute inset-[6%] rounded-full border border-primary-soft/25" />
-            <div className="absolute inset-[18%] rounded-full border border-dashed border-primary/25" />
-
-            <Image
-              src="/images/efirmex/cyrus-004.webp"
-              alt="Cyrus, la mascota de Efirmex, con su chaqueta azul celebrando con los brazos arriba"
-              width={1024}
-              height={1024}
-              priority
-              sizes="(min-width: 1024px) 460px, 90vw"
-              className="relative h-auto w-full animate-floaty drop-shadow-[0_30px_40px_rgba(0,0,0,0.5)]"
-            />
-
-            <div className="absolute -left-2 top-[18%] flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-ink-800/90 px-3 py-2 text-xs font-semibold shadow-xl backdrop-blur sm:-left-8">
-              <BadgeCheck className="h-4 w-4 text-emerald-400" />
-              Autorizado por el SRI
-            </div>
-            <div className="absolute -right-2 bottom-[16%] flex items-center gap-2 rounded-xl border border-primary/30 bg-ink-800/90 px-3 py-2 font-mono text-xs shadow-xl backdrop-blur sm:-right-6">
-              <span className="text-primary-soft">POST</span> /v1/invoices
+            <div className="absolute inset-[10%] rounded-full bg-brand-grad opacity-30 blur-[80px]" />
+            <div className="relative overflow-hidden rounded-2xl border border-primary/25 bg-ink-950/90 shadow-2xl backdrop-blur">
+              <div className="flex items-center gap-2 border-b border-primary/15 px-4 py-3 font-mono text-xs text-mist-dim">
+                <span className="rounded bg-primary/20 px-1.5 py-0.5 text-[10px] font-semibold text-primary-soft">
+                  POST
+                </span>
+                api.efirmex.com/v1/invoices
+              </div>
+              <ol className="space-y-1 p-4">
+                {steps.map(({ icon: Icon, title }, i) => (
+                  <li
+                    key={title}
+                    className="flex items-center gap-3 rounded-xl px-3 py-3"
+                  >
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-primary-soft/30 bg-primary-soft/10">
+                      <Icon className="h-4 w-4 text-primary-soft" />
+                    </span>
+                    <span className="text-sm font-medium">{title}</span>
+                    <span className="ml-auto font-mono text-[11px] text-mist-dim">
+                      0{i + 1}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <div className="flex items-center gap-2 border-t border-primary/15 px-4 py-3 text-xs">
+                <BadgeCheck className="h-4 w-4 text-emerald-400" />
+                <span className="font-semibold text-emerald-400">
+                  authorized
+                </span>
+                <span className="ml-auto font-mono text-mist-dim">
+                  201 Created
+                </span>
+              </div>
             </div>
           </Reveal>
         </div>
@@ -418,7 +444,7 @@ export default function EfirmexPage() {
             ))}
           </div>
 
-          {/* Ejemplo de código, con Cyrus mostrando la tablet */}
+          {/* Ejemplo de código */}
           <div className="relative mt-20 grid gap-6 lg:grid-cols-2">
             <Reveal className="min-w-0">
               <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-mist-dim">
@@ -495,17 +521,6 @@ export default function EfirmexPage() {
                 {"  }\n"}
                 {"}"}
               </CodeWindow>
-
-              <div className="pointer-events-none absolute -bottom-16 -right-4 hidden w-56 sm:block lg:-bottom-20 lg:-right-10 lg:w-64">
-                <Image
-                  src="/images/efirmex/cyrus-005.webp"
-                  alt="Cyrus mostrando en una tablet un comprobante emitido"
-                  width={1024}
-                  height={1024}
-                  sizes="256px"
-                  className="h-auto w-full animate-floaty drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)]"
-                />
-              </div>
             </Reveal>
           </div>
           <p className="mt-6 text-sm text-mist-dim">
@@ -526,21 +541,9 @@ export default function EfirmexPage() {
       {/* Comprobantes */}
       <section className="relative overflow-hidden px-6 py-24 lg:py-28">
         <div className="pointer-events-none absolute -left-40 top-1/4 h-[460px] w-[460px] rounded-full bg-primary/10 blur-[110px]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <Reveal className="relative mx-auto w-full max-w-sm">
-            <div className="absolute inset-[15%] rounded-full bg-primary/30 blur-[60px]" />
-            <Image
-              src="/images/efirmex/cyrus-001.webp"
-              alt="Cyrus revisando una lista de comprobantes autorizados por el SRI"
-              width={1024}
-              height={1024}
-              sizes="(min-width: 1024px) 384px, 80vw"
-              className="relative h-auto w-full drop-shadow-[0_24px_36px_rgba(0,0,0,0.45)]"
-            />
-          </Reveal>
-
+        <div className="relative mx-auto max-w-6xl">
           <div>
-            <Reveal>
+            <Reveal className="max-w-2xl">
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary-soft">
                 Comprobantes
               </p>
@@ -554,7 +557,7 @@ export default function EfirmexPage() {
               </p>
             </Reveal>
 
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {documentTypes.map((d, i) => (
                 <Reveal key={d.code} delay={i * 0.05}>
                   <div className="card flex items-center gap-4 p-4">
@@ -578,28 +581,16 @@ export default function EfirmexPage() {
       {/* Para desarrolladores */}
       <section className="relative px-6 py-24 lg:py-28">
         <div className="mx-auto max-w-6xl">
-          <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
-            <SectionHeading
-              align="left"
-              eyebrow="Hecho para integradores"
-              title={
-                <>
-                  Una API pensada para <span className="grad">no fallar</span>
-                </>
-              }
-              description="Para ERP, SaaS y puntos de venta que emiten comprobantes todos los días y no pueden detenerse si el SRI se cae."
-            />
-            <Reveal delay={0.1} className="mx-auto mb-14 hidden w-56 lg:block">
-              <Image
-                src="/images/efirmex/cyrus-007.webp"
-                alt="Cyrus sosteniendo un escudo de seguridad junto a comprobantes electrónicos"
-                width={1024}
-                height={1024}
-                sizes="224px"
-                className="h-auto w-full animate-floaty drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)]"
-              />
-            </Reveal>
-          </div>
+          <SectionHeading
+            align="left"
+            eyebrow="Hecho para integradores"
+            title={
+              <>
+                Una API pensada para <span className="grad">no fallar</span>
+              </>
+            }
+            description="Para ERP, SaaS y puntos de venta que emiten comprobantes todos los días y no pueden detenerse si el SRI se cae."
+          />
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {devFeatures.map(({ icon: Icon, title, description }, i) => (
@@ -673,23 +664,39 @@ export default function EfirmexPage() {
         </div>
       </section>
 
-      {/* API o portal */}
+      {/* Emisión por API, portal de administración */}
       <section className="px-6 py-24 lg:py-28">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
-            eyebrow="Dos formas de emitir"
+            eyebrow="Portal de administración"
             title={
               <>
-                Por API o desde el <span className="grad">portal web</span>
+                Tu sistema emite por API;{" "}
+                <span className="grad">el portal te muestra todo</span>
               </>
             }
+            description="Efirmex es un servicio para integradores: la emisión siempre entra por la API. El portal no emite comprobantes; sirve para configurar tu cuenta y consultar lo emitido."
           />
-          <div className="grid gap-6 md:grid-cols-2">
+
+          <Reveal className="min-w-0">
+            <ScreenshotCard
+              src="/images/projects/efirmex-portal-facturas.webp"
+              width={2880}
+              height={1720}
+              alt="Portal de Efirmex: listado de facturas con su estado de autorización y acciones para ver y descargar"
+              title="Consulta todo lo emitido"
+              description="Estado de autorización de cada comprobante y descarga del RIDE y el XML."
+              url="app.efirmex.com"
+              large
+            />
+          </Reveal>
+
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
             <Reveal className="h-full">
               <div className="card h-full p-8">
                 <FileCode2 className="h-7 w-7 text-primary-soft" />
                 <h3 className="mt-5 font-display text-2xl font-bold">
-                  API REST
+                  API REST: aquí se emite
                 </h3>
                 <p className="mt-3 leading-relaxed text-mist">
                   Integra la facturación electrónica en tu propio software.
@@ -702,16 +709,28 @@ export default function EfirmexPage() {
               <div className="card h-full p-8">
                 <LayoutDashboard className="h-7 w-7 text-primary-soft" />
                 <h3 className="mt-5 font-display text-2xl font-bold">
-                  Portal web
+                  Portal: administra y consulta
                 </h3>
                 <p className="mt-3 leading-relaxed text-mist">
-                  Emite, consulta y descarga el RIDE y el XML de tus
-                  comprobantes desde el navegador, sin escribir una línea de
-                  código. Ideal para negocios sin sistema propio.
+                  Configura empresas, firmas, credenciales y webhooks, y
+                  consulta o descarga el RIDE y el XML de todo lo emitido por tu
+                  sistema.
                 </p>
               </div>
             </Reveal>
           </div>
+
+          <p className="mt-8 text-center text-sm text-mist-dim">
+            ¿Necesitas emitir desde una pantalla, o también contabilidad,
+            inventario y cartera?{" "}
+            <Link
+              href="/econtia"
+              className="underline underline-offset-4 hover:text-white"
+            >
+              Econtia
+            </Link>
+            , el ERP de DAZZSOFT, cubre todo eso.
+          </p>
         </div>
       </section>
 
@@ -727,7 +746,7 @@ export default function EfirmexPage() {
                 producción
               </>
             }
-            description="Precios anuales en USD más IVA. El pago anual incluye 2 meses gratis; también hay planes mensuales."
+            description="En dólares, más IVA. El ambiente de pruebas es gratis siempre; producción se habilita al contratar un plan. Pagando el año, 2 meses son gratis."
           />
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -753,6 +772,7 @@ export default function EfirmexPage() {
                       {p.period}
                     </span>
                   </p>
+                  <p className="mt-1 text-xs text-mist-dim">{p.note}</p>
                   <ul className="mt-6 flex-1 space-y-2.5">
                     {p.features.map((f) => (
                       <li key={f} className="flex gap-2.5 text-sm">
@@ -767,15 +787,16 @@ export default function EfirmexPage() {
                     rel="noopener noreferrer"
                     className={`mt-7 ${p.highlight ? "btn-grad" : "btn-ghost"} !py-2.5 !text-sm`}
                   >
-                    Empezar
+                    {p.cta}
                   </a>
                 </div>
               </Reveal>
             ))}
           </div>
           <p className="mt-6 text-center text-sm text-mist-dim">
-            Comprobantes adicionales en planes API: $0,02 c/u. ¿Más de 50.000 al
-            mes?{" "}
+            Todos los planes incluyen el portal de administración y consulta.
+            Nunca detenemos tu emisión: el excedente se cobra al cerrar el mes.
+            ¿Más volumen?{" "}
             <Link
               href="/contacto"
               className="underline underline-offset-4 hover:text-white"
@@ -796,22 +817,22 @@ export default function EfirmexPage() {
         </div>
       </section>
 
-      {/* CTA final con Cyrus dando la bienvenida */}
+      {/* CTA final */}
       <section className="px-6 pb-24 lg:pb-32">
         <Reveal className="relative mx-auto max-w-6xl">
-          <div className="relative overflow-visible rounded-3xl border border-primary/25 bg-gradient-to-br from-ink-700 via-ink-800 to-ink-900 px-8 py-12 md:px-14 md:py-16">
-            <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
+          <div className="relative overflow-hidden rounded-3xl border border-primary/25 bg-gradient-to-br from-ink-700 via-ink-800 to-ink-900 px-8 py-12 md:px-14 md:py-16">
+            <div className="pointer-events-none absolute inset-0">
               <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-primary/25 blur-[90px]" />
             </div>
-            <div className="relative grid items-center gap-10 md:grid-cols-[1.2fr_0.8fr]">
+            <div className="relative">
               <div>
                 <h2 className="text-balance font-display text-3xl font-bold md:text-4xl lg:text-5xl">
                   Emite tu primera factura <span className="grad">hoy</span>
                 </h2>
                 <p className="mt-4 max-w-lg leading-relaxed text-mist">
-                  Crea tu cuenta, sube tu firma electrónica y prueba la API en
-                  el ambiente de pruebas del SRI. Nuestro equipo te acompaña en
-                  la integración.
+                  Solicita tu cuenta de prueba gratis, sube tu firma electrónica
+                  y conecta tu sistema al ambiente de pruebas del SRI. Nuestro
+                  equipo te acompaña en la integración.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <a
@@ -821,7 +842,7 @@ export default function EfirmexPage() {
                     className="btn-grad group"
                   >
                     <Send className="h-4 w-4" />
-                    Crear cuenta de prueba
+                    Solicitar cuenta de prueba
                   </a>
                   <a
                     href={EFIRMEX}
@@ -833,16 +854,6 @@ export default function EfirmexPage() {
                     Visitar efirmex.com
                   </a>
                 </div>
-              </div>
-              <div className="relative mx-auto -mb-12 w-64 md:-mb-16 md:-mt-28 md:w-80">
-                <Image
-                  src="/images/efirmex/cyrus-002.webp"
-                  alt="Cyrus sosteniendo un cartel de bienvenida de Efirmex"
-                  width={1024}
-                  height={1024}
-                  sizes="320px"
-                  className="h-auto w-full drop-shadow-[0_24px_36px_rgba(0,0,0,0.5)]"
-                />
               </div>
             </div>
           </div>
